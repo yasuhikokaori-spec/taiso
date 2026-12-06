@@ -34,9 +34,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 /* ---- 画面の切りかえ（下のタブ） ---- */
 body.tabs{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .tab-off{display:none!important}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
 .tabbar[hidden]{display:none}
-.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--muted);font:inherit;font-size:.82rem;font-weight:700;padding:6px 0;border-radius:12px;cursor:pointer;min-width:0}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--muted);font:inherit;font-size:.74rem;letter-spacing:-.04em;white-space:nowrap;font-weight:700;padding:6px 0;border-radius:12px;cursor:pointer;min-width:0}
 .tabbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .tabbar button[data-t="menu"] svg path{fill:currentColor}
 .tabbar button[aria-current="page"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
@@ -98,6 +98,10 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 .calday li .tm{font-variant-numeric:tabular-nums;color:var(--muted);min-width:3.2em}
 .calday li .bd{display:flex;flex-direction:column;gap:2px;min-width:0}
 .calday li small{color:var(--muted)}
+.wrec{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wrec li{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.wrec .bd{display:flex;flex-direction:column;min-width:0}.wrec small{color:var(--muted)}
+.wrec .btns{display:flex;gap:6px}.wrec .btns button{padding:6px 14px;min-height:0}
 
 /* run screen */
 #run{min-height:calc(100vh - 80px);justify-content:space-between}
@@ -301,6 +305,7 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
   <button data-t="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span>きょう</span></button>
   <button data-t="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>メニュー</span></button>
   <button data-t="rec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 9h16M8 3v4M16 3v4"/></svg><span>記録</span></button>
+  <button data-t="prof"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>プロフィール</span></button>
   <button data-t="goal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg><span>目標</span></button>
   <button data-t="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>設定</span></button>
 </nav>
@@ -393,13 +398,13 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
     <div class="row"><label id="l-level">強さ</label>
       <div class="seg" role="group" aria-labelledby="l-level" data-key="level">
         <button id="lv-l" data-v="light">かるめ</button><button id="lv-n" data-v="normal">ふつう</button><button id="lv-h" data-v="hard">しっかり</button></div></div>
-    <details class="guide-d" id="moreOpt"><summary><h2 style="font-size:1.05rem">そのほかの設定（ウォームアップ・クールダウン・一緒にやる人）</h2></summary>
+    <div id="moreOpt"><p class="steph"><b id="stepN4">4</b> そのほかの設定</p>
     <div class="row"><label id="l-warm">最初のウォームアップ（肩・股関節・足首の関節ほぐし）</label>
       <div class="seg" role="group" aria-labelledby="l-warm" data-key="warm"><button data-v="on">つける</button><button data-v="off">つけない</button></div></div>
     <div class="row"><label id="l-cool">最後のクールダウン（内もも・太もも・ふくらはぎのストレッチ）</label>
       <div class="seg" role="group" aria-labelledby="l-cool" data-key="cool"><button data-v="on">つける</button><button data-v="off">つけない</button></div></div>
     <div class="row" id="withRow"><label id="l-with">一緒にやる人（えらんだ人にも同じポイントが入ります）</label><div class="people" id="withBox" role="group" aria-labelledby="l-with"></div></div>
-    </details>
+    </div>
     <p class="lead" id="total"></p>
     <p class="kcline" id="kcLine"></p>
     <p class="nowtip" id="nowTip"></p>
@@ -495,11 +500,12 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 
   <section class="panel" aria-label="バージョン情報">
     <details class="guide-d">
-      <summary><h2>バージョン 5.1<small class="vdate">（2026年11月25日）</small></h2></summary>
+      <summary><h2>バージョン 5.2<small class="vdate">（2026年12月6日）</small></h2></summary>
       <div class="gd">
         <div class="tbl"><table>
           <thead><tr><th>版</th><th>日付</th><th>おもな変更</th></tr></thead>
           <tbody>
+            <tr><th>5.2</th><td>12/6</td><td>「きょう」に今週の予定を入れた。「外を歩く・自転車」を大きなボタンに。メニューの「そのほかの設定」をいつも表示。下のタブにプロフィールを追加（プロフィール画面でもタブを表示）。体の記録をあとから直す・消すことができるように</td></tr>
             <tr><th>5.1</th><td>11/25</td><td>画面を5つのタブ（きょう・メニュー・記録・目標・設定）に分けて、長い1枚の画面をやめた。メニューえらびを「なにをする→年代→強さと時間」の順に整理。「きょうの予定」から1回押すだけで始められるように</td></tr>
             <tr><th>5.0</th><td>11/24</td><td>古い版のアプリが同期に入ったときにできる、こわれた記録（9,000件以上に増えていた）を自動で取りのぞくように</td></tr>
             <tr><th>4.9</th><td>11/23</td><td>家族のスマホを招待リンク・QRコードでつなげるように（URLと合言葉を手で入れなくてよい）</td></tr>
@@ -662,7 +668,7 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-var SYNCKEYS=['kt-people','kt-recs','kt-tests','kt-logs','kt-goals','kt-goalhist','kt-dels','kt-gdel','kt-wlog'],syncTimer=null,syncApplying=false;
+var SYNCKEYS=['kt-people','kt-recs','kt-tests','kt-logs','kt-goals','kt-goalhist','kt-dels','kt-gdel','kt-wlog','kt-wdel'],syncTimer=null,syncApplying=false;
 function queueSync(){if(syncApplying)return;try{localStorage.setItem('kt-dirty','1');localStorage.setItem('kt-mtime',String(Date.now()))}catch(e){}clearTimeout(syncTimer);syncTimer=setTimeout(()=>gsSync(),2000)}
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
              set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(SYNCKEYS.indexOf(k)>=0)queueSync()}};
@@ -1113,7 +1119,7 @@ function paint(){
     });
   });
   calendar();fitPanel();goalPanel();guidePanel();campPanel();planPanel();whoBar();
-  if($('tierRow')){const nt=NOTIER.includes(p.menu);$('tierRow').hidden=nt;$('stepN3').textContent=nt?'2':'3'}
+  if($('tierRow')){const nt=NOTIER.includes(p.menu);$('tierRow').hidden=nt;$('stepN3').textContent=nt?'2':'3';$('stepN4').textContent=nt?'3':'4'}
 }
 let formNew=false,formTier='60',formSex='',formKind='family',delArmed=false;
 const withIds=new Set();
@@ -1486,7 +1492,11 @@ function dedupLogArr(arr){const by=new Map(),out=[];
     const sz=v=>v&&typeof v==='object'?Object.keys(v).length:1;if(sz(x)>sz(out[o]))out[o]=x});
   return out}
 const dedupLogs=L=>{const r={};for(const k in L||{})r[k]=dedupLogArr(L[k]);return r};
-let logs=dedupLogs(store.get('kt-logs',{})),goals=store.get('kt-goals',{}),ghist=store.get('kt-goalhist',{}),wlog=store.get('kt-wlog',{});
+let logs=dedupLogs(store.get('kt-logs',{})),goals=store.get('kt-goals',{}),ghist=store.get('kt-goalhist',{}),wlog=store.get('kt-wlog',{}),wdel=store.get('kt-wdel',[]);
+/* 消した体の記録（「人id|時刻」）。同期で他の端末からもどってこないように残す */
+const wdelSet=()=>new Set(wdel);
+function wlogClean(){const ds=wdelSet();for(const k in wlog)wlog[k]=(wlog[k]||[]).filter(e=>!ds.has(k+'|'+e.t))}
+wlogClean();
 function saveG(){store.set('kt-logs',logs);store.set('kt-goals',goals);store.set('kt-goalhist',ghist)}
 const kd=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const addD=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x};
@@ -1691,7 +1701,7 @@ function planPanel(){
     ${(()=>{const mm=moveMin(p.id,today),bel=campOn(p)&&p.camp.goal==='belly'&&tp.t!=='R',mv=tp.t==='W'||(tp.t==='L'&&bel);
       return `${mv?`<div><b>今日の動き方を選んでください</b>（どちらでもOK・組み合わせてもOK）</div>
       <div class="seg" id="mvSeg"><button data-v="step">家の中で⑧足踏み10分</button><button data-v="walk">外を歩く</button><button data-v="bike">自転車</button></div>`
-      :`<button class="link" id="mvWalkOpen" style="align-self:flex-start">外を歩く・自転車（時間・距離を計る）</button>`}
+      :`<button class="big" id="mvWalkOpen">外を歩く・自転車</button>`}
       <div id="walkBox" hidden><div class="seg" id="wbKind"><button data-v="walk">歩く</button><button data-v="bike">自転車</button></div>
       <button class="big" id="walkStart"></button>
       <div><b id="wbManual"></b></div>
@@ -1952,16 +1962,19 @@ function campForm(p){
 (function(){
   const home=$('home'),secOf=el=>el&&el.closest('#home > *');
   const tsec=document.createElement('section');tsec.className='panel todaysec';tsec.id='todaySec';tsec.setAttribute('aria-label','きょうの予定');
-  tsec.innerHTML='<h2>きょうの予定</h2>';tsec.appendChild($('todayCard'));
+  tsec.innerHTML='<div class="cal-head"><h2>きょう・今週の予定</h2><span class="hint">日を押すと予定を変えられます</span></div>';
+  tsec.appendChild($('wkStrip'));tsec.appendChild($('wkWarn'));tsec.appendChild($('todayCard'));
   const go=document.createElement('button');go.className='ghost';go.textContent='ほかのメニューを選ぶ';go.onclick=()=>setTab('menu');tsec.appendChild(go);
   $('joinPanel').after(tsec);
+  /* 予定の型と考え方も、きょうの画面へ（今週の予定パネルは空になるので消す） */
+  const pp=$('planPanel');[...pp.querySelectorAll(':scope > .row, :scope > details')].forEach(e=>tsec.appendChild(e));pp.remove();
   $('exWrap').appendChild($('exList'));$('exList').className='';
   const pick=(sel)=>[...home.children].find(e=>e.matches&&e.matches(sel));
   const map={
     today:['header.stage','#joinPanel','section[aria-label="だれがやりますか"]','#todaySec'],
     menu:['#menuPanel'],
     rec:['section[aria-label="獲得ポイント"]','section[aria-label="今月の記録"]','section[aria-label="体力測定"]'],
-    goal:['#campPanel','section[aria-label="目標"]','#planPanel'],
+    goal:['#campPanel','section[aria-label="目標"]'],
     set:['section[aria-label="効果的な使い方"]','section[aria-label="記録のバックアップ"]','#voiceSec','p.note','section[aria-label="バージョン情報"]']};
   /* 並べかえ：タブの順に、ホームの中身を入れなおす */
   const order=['#whoBar'];Object.values(map).forEach(a=>order.push(...a));
@@ -1977,7 +1990,10 @@ function campForm(p){
     $('whoBar').classList.toggle('tab-off',t==='today'||t==='set');
     $('tabbar').querySelectorAll('button').forEach(b=>{if(b.dataset.t===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
     window.curTab=t;window.scrollTo(0,0)};
-  $('tabbar').querySelectorAll('button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+  window.markTab=t=>$('tabbar').querySelectorAll('button').forEach(b=>{if(b.dataset.t===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $('tabbar').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    if(b.dataset.t==='prof'){profile(cur().id);return}
+    if($('home').hidden)show('home');setTab(b.dataset.t)});
   /* 別のタブの中へ移動する操作（「体力測定へ」など）は、自動でそのタブに切りかえる */
   const siv=Element.prototype.scrollIntoView;
   Element.prototype.scrollIntoView=function(...a){const s=this.closest&&this.closest('#home > [data-tab]');if(s&&s.classList.contains('tab-off'))setTab(s.dataset.tab);return siv.apply(this,a)};
@@ -2141,6 +2157,8 @@ function svgHist(list){
 }
 function profile(pid){
   const q=people.find(x=>x.id===pid);if(!q)return;show('test');
+  /* プロフィールでも下のタブを出す */
+  $('tabbar').hidden=false;$('tabbar').querySelectorAll('button').forEach(b=>{if(b.dataset.t==='prof')b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const pre=monthPre(),m=sumPts(pid,pre),all=sumPts(pid),days=(recs[pid]||[]).filter(d=>d.startsWith(pre)).length;
   const tl=tests[pid]||[],last=tl[tl.length-1],st=goalState(pid),gh=ghist[pid]||[];
   const info=[q.kind==='guest'?'ゲスト':'家族',q.age?`${q.age}歳`:null,q.sex?(q.sex==='m'?'男性':'女性'):null,`${TIERNAME[q.tier]}メニュー`].filter(Boolean).join('・');
@@ -2165,9 +2183,14 @@ function profile(pid){
     </div>
     <p class="hint">体重のほかは、なければ空欄のままでかまいません。腹囲は、立って軽く息をはいたときの、おへその高さのおなか回りです（メジャーで）。</p>
     <button class="big" id="wSave">記録する</button>
+    <button class="ghost" id="wEditCancel" hidden>直すのをやめる</button>
     <p class="hint" id="wMsg">週1回、同じ曜日の同じ条件（朝、トイレのあと・朝食前など）で測ると、変化が分かりやすくなります。体組成計（体脂肪などが出る体重計）は、体の水分で数値が変わりやすいので、1回ごとより流れを見てください。</p>
     ${(()=>{const av=COMP.filter(c=>compPts(pid,c[0]).length>=2);if(!av.length)return '<p class="hint">2回以上記録すると、グラフが出ます。</p>';if(!av.some(c=>c[0]===wMet))wMet=av[0][0];
       return `${av.length>1?`<div class="seg" role="group" aria-label="グラフの項目" id="wMetric">${av.map(c=>`<button data-v="${c[0]}" aria-pressed="${c[0]===wMet}">${c[1]}</button>`).join('')}</div>`:''}<div class="chartbox" id="wChart">${svgWeight(pid,wMet)}</div>`})()}
+   </div>
+   <div class="panel" id="wList"><h2>体の記録の一覧</h2><p class="hint">まちがえて入れた記録は「直す」で数字を直すか、「消す」で消せます。</p>
+    ${(()=>{const L=(wlog[pid]||[]).slice().sort((a,b)=>(b.t||0)-(a.t||0));if(!L.length)return '<p class="hint">まだ記録がありません。</p>';
+      return '<ul class="wrec">'+L.slice(0,20).map(e=>`<li><span class="bd"><b>${fmtD(e.d)}</b><small>${COMP.filter(c=>e[c[0]]!=null).map(c=>`${c[1]} ${e[c[0]]}${c[2]}`).join('・')||'（数値なし）'}</small></span><span class="btns"><button class="ghost" data-ed="${e.t}">直す</button><button class="ghost" data-del="${e.t}">消す</button></span></li>`).join('')+'</ul>'+(L.length>20?`<p class="hint">新しい20件を表示しています（全部で${L.length}件）。</p>`:'')})()}
    </div>
    <div class="panel"><h2>1日ごとの消費カロリー（2週間）</h2>
     <div class="chartbox">${svgKcal(pid)}</div>
@@ -2199,12 +2222,29 @@ function profile(pid){
       m.textContent=got.length?`${got.map(c=>c[1]).join('・')}を読み取りました（緑の欄）。写真と見くらべて、ちがっていたら直してから「記録する」を押してください。`:'数値を読み取れませんでした。結果の画面全体が写るようにスクリーンショットして、もう一度選ぶか、手で入れてください。';
       if(got.length)say(`${got.length}つの数値を読み取りました。たしかめてから、記録してください。`);
     }catch(err){m.textContent='読み取りができませんでした。インターネットにつながっているか確かめてください。数値は手で入れることもできます。'}};
+  let wEdit=null;
+  document.querySelectorAll('#wList [data-del]').forEach(b=>b.onclick=()=>{
+    if(!b.dataset.c){b.dataset.c='1';b.textContent='本当に消す';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='消す'}},4000);return}
+    const t=+b.dataset.del;wdel.push(pid+'|'+t);wlog[pid]=(wlog[pid]||[]).filter(e=>e.t!==t);store.set('kt-wdel',wdel);store.set('kt-wlog',wlog);
+    const lw=weightPoints(pid).filter(x=>x.kg!=null).slice(-1)[0];if(lw&&q.weight!==lw.kg){q.weight=lw.kg;savePeople()}
+    say('記録を消しました。');profile(pid);setTimeout(()=>{const e=$('wList');e&&e.scrollIntoView({block:'start'})},50)});
+  document.querySelectorAll('#wList [data-ed]').forEach(b=>b.onclick=()=>{
+    const e=(wlog[pid]||[]).find(x=>x.t===+b.dataset.ed);if(!e)return;wEdit=e;
+    COMP.forEach(([k])=>{const el=$('w_'+k);el.value=e[k]??'';el.classList.remove('filled')});
+    $('wSave').textContent=`${fmtD(e.d)}の記録を直して保存`;$('wEditCancel').hidden=false;
+    $('wMsg').textContent=`${fmtD(e.d)}の記録を直しています。数字を直して、下のボタンを押してください。`;
+    $('wPanel').scrollIntoView({block:'start'})});
+  $('wEditCancel').onclick=()=>profile(pid);
   $('wSave').onclick=()=>{const v=parseFloat($('w_kg').value);
     if(!(v>=20&&v<=200)){$('wMsg').textContent='体重を数字で入れてください（例：71.5）。';return}
     const ext={};let bad='';
     COMP.slice(1).forEach(([k,n])=>{const t=$('w_'+k).value.trim();if(!t)return;const x=parseFloat(t);
       if(!(x>=SCALE_RANGE[k][0]&&x<=SCALE_RANGE[k][1]))bad=bad||n;else ext[k]=k==='bmr'||k==='vf'?Math.round(x):Math.round(x*10)/10});
     if(bad){$('wMsg').textContent=`${bad}の数値を確かめてください。`;return}
+    if(wEdit){const old=wEdit;wdel.push(pid+'|'+old.t);store.set('kt-wdel',wdel);
+      wlog[pid]=(wlog[pid]||[]).filter(e=>e.t!==old.t);wlog[pid].push({d:old.d,kg:Math.round(v*10)/10,t:Date.now(),...ext});store.set('kt-wlog',wlog);
+      const lw=weightPoints(pid).filter(x=>x.kg!=null).slice(-1)[0];if(lw&&q.weight!==lw.kg){q.weight=lw.kg;savePeople()}
+      say(`${fmtD(old.d)}の記録を直しました。`);profile(pid);return}
     addWeight(pid,v,true,ext);
     say(`${q.name}さんの体重、${v}キロ${ext.fat!=null?`、体脂肪率${ext.fat}パーセント`:''}を記録しました。`);profile(pid);setTimeout(()=>{const e=$('wPanel');e&&e.scrollIntoView({block:'start'})},50)};
 }
@@ -2560,15 +2600,15 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 function gsCfg(){const url=lsGet('kt-gs-url',''),key=lsGet('kt-gs-key','');return url&&key?{url,key}:null}
 function packState(){
   const L={};for(const k in logs)L[k]=logs[k].map(l=>l.kc!=null?{d:l.d,tier:l.tier,menu:l.menu,level:l.level,pts:l.pts,t:l.t,mins:l.mins,kg:l.kg,kc:l.kc,sec:l.sec,part:l.part,skip:l.skip,reps:l.reps,ex:l.ex,dist:l.dist,steps:l.steps,stepEst:l.stepEst,vmax:l.vmax,assist:l.assist}:(l.mins?[l.d,l.tier,l.menu,l.level,l.pts,l.t||0,l.mins]:l.t?[l.d,l.tier,l.menu,l.level,l.pts,l.t]:[l.d,l.tier,l.menu,l.level,l.pts]).join('|'));
-  return {v:3,mt:+lsGet('kt-mtime',0)||0,people,recs,tests,logs:L,goals,ghist,dels,gdel,wlog};
+  return {v:3,mt:+lsGet('kt-mtime',0)||0,people,recs,tests,logs:L,goals,ghist,dels,gdel,wlog,wdel};
 }
 function applyState(d){
   syncApplying=true;
   people=Array.isArray(d.people)&&d.people.length?d.people:people;
-  recs=d.recs||{};tests=d.tests||{};goals=d.goals||{};ghist=d.ghist||{};wlog=d.wlog||{};dels=d.dels||[];gdel=d.gdel||{};pSnap=new Map(people.map(q=>[q.id,pkey(q)]));
+  recs=d.recs||{};tests=d.tests||{};goals=d.goals||{};ghist=d.ghist||{};wlog=d.wlog||{};wdel=d.wdel||[];wlogClean();dels=d.dels||[];gdel=d.gdel||{};pSnap=new Map(people.map(q=>[q.id,pkey(q)]));
   logs={};const L=d.logs||{};for(const k in L)logs[k]=L[k].map(x=>{if(x&&typeof x==='object')return {...x};const a=String(x).split('|');const o={d:a[0],tier:a[1],menu:a[2],level:a[3],pts:+a[4]};if(a[5]&&+a[5])o.t=+a[5];if(a[6])o.mins=a[6];return o});
   logs=dedupLogs(logs);
-  try{for(const [k,v] of [['kt-people',people],['kt-recs',recs],['kt-tests',tests],['kt-logs',logs],['kt-goals',goals],['kt-goalhist',ghist],['kt-dels',dels],['kt-gdel',gdel],['kt-wlog',wlog]])localStorage.setItem(k,JSON.stringify(v))}catch(e){}
+  try{for(const [k,v] of [['kt-people',people],['kt-recs',recs],['kt-tests',tests],['kt-logs',logs],['kt-goals',goals],['kt-goalhist',ghist],['kt-dels',dels],['kt-gdel',gdel],['kt-wlog',wlog],['kt-wdel',wdel]])localStorage.setItem(k,JSON.stringify(v))}catch(e){}
   if(d.mt)lsSet('kt-mtime',String(d.mt));
   syncApplying=false;
   if(!people.find(q=>q.id===curId))curId=people[0].id;
@@ -2599,7 +2639,7 @@ function mergeDocs(a,b){
     const dt=Math.max((a.gdel||{})[k]||0,(b.gdel||{})[k]||0);if(dt)gdel[k]=dt;
     if(best&&(dt===0||(best.u||0)>dt))goals[k]=best;
   });
-  return {v:3,mt:Math.max(a.mt||0,b.mt||0),people,recs:per('recs'),tests:per('tests'),logs:dedupLogs(per('logs')),goals,ghist:per('ghist'),wlog:per('wlog'),dels:[...dl].sort(),gdel};
+  return {v:3,mt:Math.max(a.mt||0,b.mt||0),people,recs:per('recs'),tests:per('tests'),logs:dedupLogs(per('logs')),goals,ghist:per('ghist'),wlog:(()=>{const wd=new Set([...(a.wdel||[]),...(b.wdel||[])]),w=per('wlog');for(const k in w)w[k]=w[k].filter(e=>!wd.has(k+'|'+e.t));return w})(),wdel:[...new Set([...(a.wdel||[]),...(b.wdel||[])])].sort(),dels:[...dl].sort(),gdel};
 }
 const canon=x=>{const c=mergeDocs(x,x);delete c.mt;return JSON.stringify(c)};
 function onHome(){return !$('home').hidden}
