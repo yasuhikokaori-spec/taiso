@@ -500,11 +500,12 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 
   <section class="panel" aria-label="バージョン情報">
     <details class="guide-d">
-      <summary><h2>バージョン 5.2<small class="vdate">（2026年12月6日）</small></h2></summary>
+      <summary><h2>バージョン 5.3<small class="vdate">（2026年12月7日）</small></h2></summary>
       <div class="gd">
         <div class="tbl"><table>
           <thead><tr><th>版</th><th>日付</th><th>おもな変更</th></tr></thead>
           <tbody>
+            <tr><th>5.3</th><td>12/7</td><td>プロフィール画面の上にも「だれの画面：」を表示。押すとその人のプロフィールに切りかわる</td></tr>
             <tr><th>5.2</th><td>12/6</td><td>「きょう」に今週の予定を入れた。「外を歩く・自転車」を大きなボタンに。メニューの「そのほかの設定」をいつも表示。下のタブにプロフィールを追加（プロフィール画面でもタブを表示）。体の記録をあとから直す・消すことができるように</td></tr>
             <tr><th>5.1</th><td>11/25</td><td>画面を5つのタブ（きょう・メニュー・記録・目標・設定）に分けて、長い1枚の画面をやめた。メニューえらびを「なにをする→年代→強さと時間」の順に整理。「きょうの予定」から1回押すだけで始められるように</td></tr>
             <tr><th>5.0</th><td>11/24</td><td>古い版のアプリが同期に入ったときにできる、こわれた記録（9,000件以上に増えていた）を自動で取りのぞくように</td></tr>
@@ -648,6 +649,7 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 </div>
 
 <div class="wrap" id="test" hidden>
+  <div class="whobar" id="pWho" aria-label="だれの画面か" hidden></div>
   <div class="stage">
     <span class="kicker" id="tKicker">体力測定</span>
     <h2 id="tTitle"></h2>
@@ -1157,7 +1159,7 @@ const total=()=>L.reduce((a,s)=>a+s.dur,0);
 const before=n=>L.slice(0,n).reduce((a,s)=>a+s.dur,0);
 async function wake(){try{if(lock)return;lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}catch(e){lock=null}}
 function unwake(){try{lock&&lock.release()}catch(e){}lock=null}
-function show(id){['home','run','fin','test','cam','walk'].forEach(x=>$(x).hidden=x!==id);window.scrollTo(0,0);if($('tabbar'))$('tabbar').hidden=id!=='home';if(id==='home'&&pendingRemote){const d=pendingRemote;pendingRemote=null;applyState(mergeDocs(packState(),d))}}
+function show(id){['home','run','fin','test','cam','walk'].forEach(x=>$(x).hidden=x!==id);if($('pWho'))$('pWho').hidden=true;window.scrollTo(0,0);if($('tabbar'))$('tabbar').hidden=id!=='home';if(id==='home'&&pendingRemote){const d=pendingRemote;pendingRemote=null;applyState(mergeDocs(packState(),d))}}
 const running=()=>!$('run').hidden&&timer!==null;
 const stepEl=()=>paused?pausedEl/1000:(performance.now()-t0)/1000;
 function enter(n){
@@ -2157,6 +2159,10 @@ function svgHist(list){
 }
 function profile(pid){
   const q=people.find(x=>x.id===pid);if(!q)return;show('test');
+  /* プロフィールの上にも「だれの画面：」を出す。押すとその人のプロフィールに切りかえ */
+  {const b=$('pWho');b.innerHTML='<span>だれの画面：</span>';b.hidden=false;
+   people.forEach(x=>{const k=document.createElement('button');k.textContent=x.name;k.setAttribute('aria-pressed',String(x.id===pid));
+    k.onclick=()=>{curId=x.id;withIds.delete(x.id);savePeople();paint();profile(x.id)};b.appendChild(k)})}
   /* プロフィールでも下のタブを出す */
   $('tabbar').hidden=false;$('tabbar').querySelectorAll('button').forEach(b=>{if(b.dataset.t==='prof')b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const pre=monthPre(),m=sumPts(pid,pre),all=sumPts(pid),days=(recs[pid]||[]).filter(d=>d.startsWith(pre)).length;
