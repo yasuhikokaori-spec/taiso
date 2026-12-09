@@ -138,6 +138,8 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 .fam{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:.95rem}
 .fam b{color:var(--ink);font-variant-numeric:tabular-nums}
 .hint{font-size:.9rem;color:var(--muted)}
+.vidbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.vidbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vidbox:empty{display:none}
+#vidUrl,#vidName{width:100%;min-height:48px;font:1rem var(--f-body);padding:8px 12px;border:2px solid var(--line);border-radius:12px;box-sizing:border-box}
 /* fitness test */
 .verdict{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
 .verdict .age{font-family:var(--f-display);font-weight:900;font-size:clamp(3.2rem,16vw,5rem);line-height:1.1;color:var(--warm)}
@@ -415,6 +417,25 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
     <button class="ghost" id="camBtn">カメラで数える（スクワット・もも上げ・腕立て・ジャンピングジャック／試験版）</button>
   </section>
 
+  <section class="panel" aria-label="動画で体操" id="vidPanel">
+    <h2>動画を見ながら体操</h2>
+    <p class="hint">YouTube の体操動画をアプリの中で再生できます。見ながら体を動かしたら、下のボタンで時間を記録してください。</p>
+    <div class="seg" id="vidList" role="group" aria-label="動画をえらぶ"></div>
+    <p class="nowtip" id="vidKnee"></p>
+    <div id="vidBox" class="vidbox"></div>
+    <p class="hint"><a id="vidOpen" href="#" target="_blank" rel="noopener">うまく再生されないときは、YouTube で開く</a>　動画を見るには、インターネットが必要です。</p>
+    <div><b>見ながら体を動かした時間を記録：</b></div>
+    <div class="btns" id="vidBtns"></div>
+    <p class="hint" id="vidMsg"></p>
+    <details class="guide-d"><summary><h2 style="font-size:1.05rem">動画を追加する・消す</h2></summary>
+      <div class="row"><label for="vidUrl">YouTube のアドレス（共有ボタンでコピーしたもの）</label><input id="vidUrl" type="url" inputmode="url" placeholder="https://youtu.be/..."></div>
+      <div class="row"><label for="vidName">名前（例：朝のラジオ体操）</label><input id="vidName" type="text"></div>
+      <button class="ghost" id="vidAdd">この動画を追加する</button>
+      <button class="ghost" id="vidDel">いま選んでいる動画を一覧から消す</button>
+      <p class="hint">追加した動画は、この端末だけに残ります。家族のスマホでも使うときは、そのスマホでも追加してください。</p>
+    </details>
+  </section>
+
   <section class="panel" aria-label="体力測定">
     <h2>体力測定</h2>
     <p class="lead" id="fitLast"></p>
@@ -502,11 +523,12 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 
   <section class="panel" aria-label="バージョン情報">
     <details class="guide-d">
-      <summary><h2>バージョン 5.4<small class="vdate">（2026年12月9日）</small></h2></summary>
+      <summary><h2>バージョン 5.5<small class="vdate">（2026年12月9日）</small></h2></summary>
       <div class="gd">
         <div class="tbl"><table>
           <thead><tr><th>版</th><th>日付</th><th>おもな変更</th></tr></thead>
           <tbody>
+            <tr><th>5.5</th><td>12/9</td><td>「メニュー」に「動画を見ながら体操」を追加。YouTube の動画をアプリの中で再生し、見ながら動いた時間を記録できる。動画は追加・削除できる</td></tr>
             <tr><th>5.4</th><td>12/9</td><td>⑨ 右ひざお休み を追加（椅子に座ったまま、上半身・おなか・左足だけ。右ひざを曲げない・体重をかけない）。「きょう」で「右ひざお休み中」にすると、治るまで毎日の予定がこのメニューになる</td></tr>
             <tr><th>5.3</th><td>12/7</td><td>プロフィール画面の上にも「だれの画面：」を表示。押すとその人のプロフィールに切りかわる</td></tr>
             <tr><th>5.2</th><td>12/6</td><td>「きょう」に今週の予定を入れた。「外を歩く・自転車」を大きなボタンに。メニューの「そのほかの設定」をいつも表示。下のタブにプロフィールを追加（プロフィール画面でもタブを表示）。体の記録をあとから直す・消すことができるように</td></tr>
@@ -869,7 +891,7 @@ const MENUS={
    march(60),
    altTwist(true)]}
 };
-const CAT={base:'基本メニュー',belly:'おなかメニュー',stand:'立ったままメニュー',chair:'椅子中心メニュー',nbase:'基本（ジャンプなし）',nbelly:'おなか（ジャンプなし）',cool:'ストレッチ（クールダウン）',joint:'関節ほぐし（ウォームアップ）',step:'足踏み（家の中で10分）',rknee:'右ひざお休み',walk:'外歩き',bike:'自転車'};
+const CAT={base:'基本メニュー',belly:'おなかメニュー',stand:'立ったままメニュー',chair:'椅子中心メニュー',nbase:'基本（ジャンプなし）',nbelly:'おなか（ジャンプなし）',cool:'ストレッチ（クールダウン）',joint:'関節ほぐし（ウォームアップ）',step:'足踏み（家の中で10分）',rknee:'右ひざお休み',video:'動画で体操',walk:'外歩き',bike:'自転車'};
 /* ---- 立ったまま（外出先）：床・椅子を使わず、跳ばない。手すりや壁があれば支えにする ---- */
 const heelRaise=(reps,support)=>R({name:'かかと上げ',pic:'heel',reps,desc:support?'手すりや壁に手を添えて、かかとを上げて2秒キープ。':'かかとを真上に上げて2秒キープ、ゆっくり下ろす。',
   prepGuide:support?'手すりや壁に軽く手を添え、足を肩幅に開いて立ちます。':'足を肩幅に開いてまっすぐ立ちます。',prepSay:'かかと上げです。足を肩幅に開いて立ちましょう。',
@@ -1117,6 +1139,7 @@ document.querySelectorAll('.seg[data-key]').forEach(g=>{
 });
 function press(g,v){g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(v))))}
 function paint(){
+  if(typeof vidPaint==='function')vidPaint();
   const p=cur();
   const box=$('people');box.innerHTML='';
   people.forEach(q=>{const b=document.createElement('button');b.textContent=q.name;b.setAttribute('aria-pressed',String(q.id===p.id));
@@ -1308,7 +1331,7 @@ const EXN={knee:'もも上げ',push:'腕立て',jack:'ジャンピングジャ�
 function logLine(l){
   const tierMenu=!NOTIER.includes(l.menu)&&l.menu!=='camera';
   const name=l.menu==='camera'?`カメラで数える：${EXN[l.ex]||'スクワット'}`:l.menu==='both'?'基本＋おなか':(CAT[l.menu]||l.menu);
-  const head=`${name}${tierMenu&&l.tier?`（${l.tier}代・${LVN[l.level]||''}${l.mins&&l.mins!=='full'?`・${l.mins}分版`:''}）`:''}`;
+  const head=`${name}${l.menu==='video'&&l.vname?`「${l.vname}」`:''}${tierMenu&&l.tier?`（${l.tier}代・${LVN[l.level]||''}${l.mins&&l.mins!=='full'?`・${l.mins}分版`:''}）`:''}`;
   const det=[l.sec?`${mmss(l.sec)}`:'',l.reps?`${l.reps}回`:'',l.dist?`${(l.dist/1000).toFixed(2)}km`:'',l.steps?`${l.stepEst?'約':''}${l.steps.toLocaleString()}歩`:'',
     l.vmax?`最高 時速${l.vmax}km`:'',l.assist?'電動アシスト':'',l.kc!=null?`約${Math.round(l.kc)}kcal`:'',l.pts!=null?`${fmtP(l.pts)}ポイント`:'',l.part?'途中まで':'',l.skip?`${l.skip}種目とばし`:''].filter(Boolean).join('・');
   return {head,det};
@@ -1687,7 +1710,7 @@ function dayDone(pid,d,t){const L=dayLogs(pid,d);
   if(t==='S')return L.some(isStr);
   if(t==='L'){const q=people.find(x=>x.id===pid);
     if(campOn(q)&&q.camp.goal==='belly')return L.some(l=>['belly','nbelly'].includes(l.menu)||STRM.includes(l.menu))&&moveMin(pid,d)>=30;
-    return L.some(l=>['belly','joint','nbelly','step','walk','bike'].includes(l.menu)||STRM.includes(l.menu))}
+    return L.some(l=>['belly','joint','nbelly','step','walk','bike','video'].includes(l.menu)||STRM.includes(l.menu))}
   if(t==='W')return L.some(l=>['stand','step','walk','bike'].includes(l.menu)||STRM.includes(l.menu));
   return L.length>0}
 function hardDay(pid,d){const L=dayLogs(pid,d).filter(isStr);return L.some(l=>l.level==='hard')||L.reduce((a,l)=>a+(l.sec||0),0)>=1200}
@@ -1700,6 +1723,34 @@ function todayPlan(p){
   const back=gap>=4&&gap<99;
   return {t,why,back,done:dayDone(p.id,today,t),gap}
 }
+/* ---- 動画を見ながら体操（YouTube を埋め込み）。動画の一覧はこの端末に保存。見ながら動いた時間は記録（同期される） ---- */
+const VID0=[{id:'ebNivSxIMx0',name:'寝たまま5分 下っ腹の腹筋（竹脇まりな）'}];
+let vids=store.get('kt-videos',null)||VID0.slice(),vidCur=store.get('kt-vidcur',vids[0]&&vids[0].id);
+const ytId=u=>{u=String(u||'').trim();let m=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);if(m)return m[1];return /^[\w-]{11}$/.test(u)?u:null};
+function vidPaint(){
+  const list=$('vidList');if(!list)return;list.innerHTML='';
+  if(!vids.find(v=>v.id===vidCur))vidCur=vids[0]&&vids[0].id;
+  vids.forEach(v=>{const b=document.createElement('button');b.dataset.v=v.id;b.textContent=v.name;b.onclick=()=>{vidCur=v.id;store.set('kt-vidcur',vidCur);vidPaint();vidLoad()};list.appendChild(b)});
+  press(list,vidCur||'');
+  $('vidOpen').href=vidCur?`https://www.youtube.com/watch?v=${vidCur}`:'#';
+  const p=cur();$('vidKnee').textContent=p.rknee?'右ひざお休み中です。動画の中で、しゃがむ・ひざを深く曲げる・跳ぶ・片足立ちの場面は、座ったまま上半身だけ動かすか、見るだけにしてください。痛みが出たらすぐやめます。':'';$('vidKnee').hidden=!p.rknee;
+  $('vidBtns').innerHTML=[5,10,15,20,30].map(m=>`<button class="ghost" data-m="${m}">${m}分</button>`).join('');
+  $('vidBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    if(!b.dataset.c){$('vidBtns').querySelectorAll('button').forEach(x=>{delete x.dataset.c;x.textContent=x.dataset.m+'分'});b.dataset.c='1';b.textContent=`${b.dataset.m}分を記録する`;$('vidMsg').textContent='もう一度押すと記録します。';return}
+    const q=cur(),m=+b.dataset.m,today=dkey(new Date()),kg=kgOf(q),met=q.rknee?2.5:3.5,kc=Math.round(1.05*(met-1)*m/60*kg*10)/10,pt=Math.round(ptsOf(ageTier(q),'both','normal',String(m))*0.7*10)/10;
+    const days=recs[q.id]||(recs[q.id]=[]);if(!days.includes(today))days.push(today);
+    const v=vids.find(x=>x.id===vidCur);
+    (logs[q.id]||(logs[q.id]=[])).push({d:today,tier:ageTier(q),menu:'video',level:'normal',pts:pt,t:Date.now(),kg,kc,sec:m*60,vname:v?v.name:''});
+    store.set('kt-recs',recs);saveG();say(`${q.name}さん、動画で${m}分の体操を記録しました。約${Math.round(kc)}キロカロリーです。`);paint()});
+}
+function vidLoad(){const box=$('vidBox');if(!box)return;box.innerHTML='';if(!vidCur)return;
+  const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${vidCur}?playsinline=1&rel=0`;f.title='体操の動画';
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';box.appendChild(f)}
+if($('vidAdd'))$('vidAdd').onclick=()=>{const id=ytId($('vidUrl').value);if(!id){$('vidMsg').textContent='YouTube のアドレスが読み取れませんでした。共有ボタンの「コピー」で取ったアドレスを貼り付けてください。';return}
+  const nm=($('vidName').value||'').trim()||`動画 ${vids.length+1}`;const o=vids.find(v=>v.id===id);if(o)o.name=nm;else vids.push({id,name:nm});
+  vidCur=id;store.set('kt-videos',vids);store.set('kt-vidcur',vidCur);$('vidUrl').value='';$('vidName').value='';$('vidMsg').textContent=`「${nm}」を追加しました。`;vidPaint();vidLoad()};
+if($('vidDel'))$('vidDel').onclick=()=>{const b=$('vidDel');if(!vidCur)return;if(!b.dataset.c){b.dataset.c='1';b.textContent='もう一度押すと消します';setTimeout(()=>{delete b.dataset.c;b.textContent='いま選んでいる動画を一覧から消す'},4000);return}
+  delete b.dataset.c;b.textContent='いま選んでいる動画を一覧から消す';vids=vids.filter(v=>v.id!==vidCur);vidCur=vids[0]&&vids[0].id;store.set('kt-videos',vids);store.set('kt-vidcur',vidCur||'');vidPaint();vidLoad()};
 function planSettings(p,t,back){
   if(p.rknee)return {menu:'rknee',level:back||t!=='S'?'light':'normal',warm:'off',cool:'off',mins:'full'};
   const sm=STRM.includes(p.menu)&&p.menu!=='camera'&&p.menu!=='rknee'?p.menu:'both';
@@ -1791,7 +1842,7 @@ function hav(a,b){const R=6371000,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lo
 const walkMet=kmh=>kmh<3.2?2.8:kmh<4.0?3.0:kmh<4.8?3.5:kmh<5.6?4.3:kmh<6.4?5.0:6.0;
 
 /* 年代に関係しないメニュー（歩く・足踏み・関節ほぐし・ストレッチ）は、本人の年齢の年代でポイントを計算する */
-const NOTIER=['step','joint','cool','walk','bike'];
+const NOTIER=['step','joint','cool','walk','bike','video'];
 const ageTier=q=>String(Math.min(70,Math.max(10,Math.floor((+q.age||60)/10)*10)));
 const clk=sec=>{sec=Math.floor(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=String(sec%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
 let WK=null,wkTick=null,wkGeo=null,wkStep=null,wkMotionOn=false,wbKind='walk',wkKindSel='walk';
@@ -2016,7 +2067,7 @@ function campForm(p){
   const pick=(sel)=>[...home.children].find(e=>e.matches&&e.matches(sel));
   const map={
     today:['header.stage','#joinPanel','section[aria-label="だれがやりますか"]','#todaySec'],
-    menu:['#menuPanel'],
+    menu:['#menuPanel','#vidPanel'],
     rec:['section[aria-label="獲得ポイント"]','section[aria-label="今月の記録"]','section[aria-label="体力測定"]'],
     goal:['#campPanel','section[aria-label="目標"]'],
     set:['section[aria-label="効果的な使い方"]','section[aria-label="記録のバックアップ"]','#voiceSec','p.note','section[aria-label="バージョン情報"]']};
@@ -2033,7 +2084,7 @@ function campForm(p){
     [...home.children].forEach(e=>{if(e.dataset.tab)e.classList.toggle('tab-off',e.dataset.tab!==t)});
     $('whoBar').classList.toggle('tab-off',t==='today'||t==='set');
     $('tabbar').querySelectorAll('button').forEach(b=>{if(b.dataset.t===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-    window.curTab=t;window.scrollTo(0,0)};
+    window.curTab=t;window.scrollTo(0,0);if(t==='menu'&&$('vidBox')&&!$('vidBox').firstChild)vidLoad()};
   window.markTab=t=>$('tabbar').querySelectorAll('button').forEach(b=>{if(b.dataset.t===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('tabbar').querySelectorAll('button').forEach(b=>b.onclick=()=>{
     if(b.dataset.t==='prof'){profile(cur().id);return}
@@ -2647,7 +2698,7 @@ const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 function gsCfg(){const url=lsGet('kt-gs-url',''),key=lsGet('kt-gs-key','');return url&&key?{url,key}:null}
 function packState(){
-  const L={};for(const k in logs)L[k]=logs[k].map(l=>l.kc!=null?{d:l.d,tier:l.tier,menu:l.menu,level:l.level,pts:l.pts,t:l.t,mins:l.mins,kg:l.kg,kc:l.kc,sec:l.sec,part:l.part,skip:l.skip,reps:l.reps,ex:l.ex,dist:l.dist,steps:l.steps,stepEst:l.stepEst,vmax:l.vmax,assist:l.assist}:(l.mins?[l.d,l.tier,l.menu,l.level,l.pts,l.t||0,l.mins]:l.t?[l.d,l.tier,l.menu,l.level,l.pts,l.t]:[l.d,l.tier,l.menu,l.level,l.pts]).join('|'));
+  const L={};for(const k in logs)L[k]=logs[k].map(l=>l.kc!=null?{d:l.d,tier:l.tier,menu:l.menu,level:l.level,pts:l.pts,t:l.t,mins:l.mins,kg:l.kg,kc:l.kc,sec:l.sec,part:l.part,skip:l.skip,reps:l.reps,ex:l.ex,dist:l.dist,steps:l.steps,stepEst:l.stepEst,vmax:l.vmax,assist:l.assist,vname:l.vname}:(l.mins?[l.d,l.tier,l.menu,l.level,l.pts,l.t||0,l.mins]:l.t?[l.d,l.tier,l.menu,l.level,l.pts,l.t]:[l.d,l.tier,l.menu,l.level,l.pts]).join('|'));
   return {v:3,mt:+lsGet('kt-mtime',0)||0,people,recs,tests,logs:L,goals,ghist,dels,gdel,wlog,wdel};
 }
 function applyState(d){
