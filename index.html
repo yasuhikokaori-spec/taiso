@@ -138,6 +138,7 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 .fam{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:.95rem}
 .fam b{color:var(--ink);font-variant-numeric:tabular-nums}
 .hint{font-size:.9rem;color:var(--muted)}
+.hcseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hcseg button{white-space:normal;line-height:1.35;padding:10px 8px}#injSeg button[aria-pressed="true"]{background:#e8833a;border-color:#e8833a;color:#fff}
 .vidbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.vidbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vidbox:empty{display:none}
 #vidUrl,#vidName{width:100%;min-height:48px;font:1rem var(--f-body);padding:8px 12px;border:2px solid var(--line);border-radius:12px;box-sizing:border-box}
 /* fitness test */
@@ -377,6 +378,17 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
     </details>
   </section>
 
+  <section class="panel" aria-label="体の調子" id="hcSec">
+    <h2 id="hcTitle">健康に問題はありませんか？</h2>
+    <div class="seg hcseg" id="hcSeg" role="group" aria-labelledby="hcTitle">
+      <button data-v="ok">問題ありません</button><button data-v="pain">痛いところがある</button>
+      <button data-v="tired">疲れている・寝不足</button><button data-v="sick">熱・めまい・胸の痛みなどがある</button></div>
+    <div id="injBox" hidden><b>痛めているところ（いくつでも）</b>
+      <div class="seg hcseg" id="injSeg" role="group" aria-label="痛めているところ">
+        <button data-v="rknee">右ひざ</button><button data-v="lknee">左ひざ</button><button data-v="back">腰・背中</button><button data-v="shoulder">肩・腕・手首</button><button data-v="neck">首</button></div></div>
+    <p class="hint" id="hcMsg"></p>
+  </section>
+
   <section class="panel" aria-label="きょうのメニュー" id="menuPanel">
     <h2>メニューをえらぶ</h2>
     <p class="steph"><b>1</b> なにをしますか</p>
@@ -523,11 +535,12 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 
   <section class="panel" aria-label="バージョン情報">
     <details class="guide-d">
-      <summary><h2>バージョン 5.5<small class="vdate">（2026年12月9日）</small></h2></summary>
+      <summary><h2>バージョン 5.6<small class="vdate">（2026年12月9日）</small></h2></summary>
       <div class="gd">
         <div class="tbl"><table>
           <thead><tr><th>版</th><th>日付</th><th>おもな変更</th></tr></thead>
           <tbody>
+            <tr><th>5.6</th><td>12/9</td><td>「きょう」に「健康に問題はありませんか？」を追加。痛めた所（右ひざ・左ひざ・腰・肩・首）を選ぶと、その所を使う種目を除いたメニューを今日の予定にする。疲れている日はかるめ、熱・めまいなどの日は休み。予定が終わっても「もう一度はじめる」で始められる</td></tr>
             <tr><th>5.5</th><td>12/9</td><td>「メニュー」に「動画を見ながら体操」を追加。YouTube の動画をアプリの中で再生し、見ながら動いた時間を記録できる。動画は追加・削除できる</td></tr>
             <tr><th>5.4</th><td>12/9</td><td>⑨ 右ひざお休み を追加（椅子に座ったまま、上半身・おなか・左足だけ。右ひざを曲げない・体重をかけない）。「きょう」で「右ひざお休み中」にすると、治るまで毎日の予定がこのメニューになる</td></tr>
             <tr><th>5.3</th><td>12/7</td><td>プロフィール画面の上にも「だれの画面：」を表示。押すとその人のプロフィールに切りかわる</td></tr>
@@ -707,7 +720,7 @@ if(!people){people=[{id:'p1',name:'わたし',tier:'60',menu:'both',level:'norma
 recs=recs||{};
 let curId=store.get('kt-cur',people[0].id);
 const cur=()=>people.find(p=>p.id===curId)||people[0];
-const PF=['name','age','sex','tier','kind','menu','level','weight','mins','cool','warm','wk','camp','ebike','rknee'];
+const PF=['name','age','sex','tier','kind','menu','level','weight','mins','cool','warm','wk','camp','ebike','rknee','hc','inj'];
 const pkey=q=>{const o={};PF.forEach(f=>o[f]=q[f]??null);return o};
 let pSnap=new Map(people.map(q=>[q.id,pkey(q)]));
 /* 変更した項目にだけ変更時刻を付ける（q.uf）。同期のとき、項目ごとに新しい方を使う */
@@ -891,7 +904,7 @@ const MENUS={
    march(60),
    altTwist(true)]}
 };
-const CAT={base:'基本メニュー',belly:'おなかメニュー',stand:'立ったままメニュー',chair:'椅子中心メニュー',nbase:'基本（ジャンプなし）',nbelly:'おなか（ジャンプなし）',cool:'ストレッチ（クールダウン）',joint:'関節ほぐし（ウォームアップ）',step:'足踏み（家の中で10分）',rknee:'右ひざお休み',video:'動画で体操',walk:'外歩き',bike:'自転車'};
+const CAT={base:'基本メニュー',belly:'おなかメニュー',stand:'立ったままメニュー',chair:'椅子中心メニュー',nbase:'基本（ジャンプなし）',nbelly:'おなか（ジャンプなし）',cool:'ストレッチ（クールダウン）',joint:'関節ほぐし（ウォームアップ）',step:'足踏み（家の中で10分）',rknee:'右ひざお休み',safe:'痛いところを休めるメニュー',video:'動画で体操',walk:'外歩き',bike:'自転車'};
 /* ---- 立ったまま（外出先）：床・椅子を使わず、跳ばない。手すりや壁があれば支えにする ---- */
 const heelRaise=(reps,support)=>R({name:'かかと上げ',pic:'heel',reps,desc:support?'手すりや壁に手を添えて、かかとを上げて2秒キープ。':'かかとを真上に上げて2秒キープ、ゆっくり下ろす。',
   prepGuide:support?'手すりや壁に軽く手を添え、足を肩幅に開いて立ちます。':'足を肩幅に開いてまっすぐ立ちます。',prepSay:'かかと上げです。足を肩幅に開いて立ちましょう。',
@@ -994,7 +1007,44 @@ function rkList(tier){
   return RKNEE[tier]=[JT.neck(4),JT.shoulder(n(5)),JT.chest(n(5)),rkArms(n(8)),rkPunch(old?30:45),rkLegExt(n(8)),rkKnee(n(8)),
     altTwist(false),seatDraw(old?10:15),rkPunch(old?30:45),rkAnkle(n(15))];
 }
+/* ---- 痛いところを休めるメニュー（safe）：「健康に問題はありませんか？」で選んだ所を使う種目を、今日の予定のメニューから除く。
+   残りが少ないときは、座ってできる種目（その所を使わないもの）で補う ---- */
+const INJN={rknee:'右ひざ',lknee:'左ひざ',back:'腰・背中',shoulder:'肩・腕・手首',neck:'首'};
+const K2=['rknee','lknee'];
+const USES={'かかと上げ':K2,'かかと落とし':K2,'その場もも上げ':K2,'その場もも上げ足踏み':K2,'その場足踏み':K2,'その場足踏み（仕上げ）':K2,'ゆっくり足踏み':K2,'左右ステップ':K2,'腕を振って足踏み':K2,
+ 'ひざつき腕立て':[...K2,'shoulder'],'腕立て伏せ':['shoulder','back'],'壁腕立て':['shoulder',...K2],'椅子腕立て':['shoulder'],'ひざの曲げ伸ばし':K2,'股関節回し':[...K2,'back'],'足首回し':K2,
+ 'ふくらはぎのストレッチ':K2,'太もも前のストレッチ':K2,'太もも裏のストレッチ':['back'],'内もものストレッチ':K2,'サイドプランク':['shoulder','back'],'プランク':['shoulder','back','neck'],
+ 'マウンテンクライマー':[...K2,'shoulder','back'],'バーピー':[...K2,'shoulder','back'],'バーピー（ジャンプなし）':[...K2,'shoulder','back'],'ジャンピングジャック':[...K2,'shoulder'],'ステップジャック':[...K2,'shoulder'],
+ 'スクワット':[...K2,'back'],'スクワット（うしろに椅子）':K2,'椅子スクワット':K2,'ジャンプスクワット':[...K2,'back'],'ランジ':[...K2,'back'],'ヒップリフト':[...K2,'back'],'腰割り':[...K2,'back'],'片脚立ち':K2,
+ '立ってもも上げ':K2,'座って膝上げ':K2,'座って足伸ばし':K2,'座って膝上げ（左足だけ）':['lknee'],'座って足伸ばし（左足だけ）':['lknee'],'座って膝上げ（右足だけ）':['rknee'],'座って足伸ばし（右足だけ）':['rknee'],
+ '座ってバンザイ':['shoulder'],'座ってパンチ':['shoulder'],'肩回し':['shoulder'],'胸ひらき':['shoulder','neck'],'首の横たおし':['neck'],'立って上半身ひねり':['back',...K2],'座って上半身ひねり':['back'],'ドローイン':[],'足首の曲げ伸ばし':[],'骨盤底筋トレ':[]};
+const injOf=p=>{const a=new Set(Array.isArray(p&&p.inj)?p.inj:[]);if(p&&p.rknee)a.add('rknee');return [...a].filter(k=>INJN[k])};
+const injName=p=>injOf(p).map(k=>INJN[k]).join('・');
+const okFor=(e,inj)=>!(USES[e.name]||[]).some(k=>inj.includes(k));
+const SFSET='足は床に置いたまま楽にします。';
+const oneLeg=(side,kind,n)=>{const o=side==='左'?'右':'左',ext=kind==='ext';
+  return R({name:`${ext?'座って足伸ばし':'座って膝上げ'}（${side}足だけ）`,pic:ext?'legext':'knee',reps:n,
+  desc:ext?`椅子に座ったまま、${side}ひざを伸ばして足を前に上げ、2秒キープ。${o}足は休ませます。`:`椅子に深く腰掛け、${side}のももを上げて2秒キープ。${o}足は休ませます。`,
+  prepGuide:`椅子に${ext?'座って背すじを伸ばし、手は太ももに置きます':'深く腰掛け、両手で座面の横を軽く持ちます'}。${o}足は床に置いたまま動かしません。`,
+  prepSay:`${ext?'座って足伸ばし':'膝上げ'}、${side}足だけです。${o}足は床に置いたまま休ませます。`,
+  ph:[{d:2,label:`${side}${ext?'ひざを伸ばす':'ももを上げる'}`,g:'up'},{d:2,label:'キープ',g:'hold'},{d:2,label:'ゆっくり下ろす',g:'down'}],
+  guide:`${o}足は動かしません。背すじはまっすぐ。`,sayRep:r=>`${r}、${side}`})};
+const sfArms=n=>R({...rkArms(n).src,prepGuide:'椅子に深く腰掛けて背すじを伸ばし、両手は太ももに。'+SFSET,prepSay:'座ってバンザイです。椅子に深く腰掛けて、背すじを伸ばしましょう。'});
+const sfPunch=d=>H({...rkPunch(d).src,prepGuide:()=>'椅子に浅めに座って背すじを伸ばし、軽くこぶしを握って胸の前に。'+SFSET});
+function safeList(tier){
+  const p=cur(),inj=injOf(p),f=RKF[tier]||1,n=x=>Math.max(3,Math.round(x*f)),old=+tier>=60;
+  const t=typeof todayPlan==='function'?todayPlan(p).t:'S';
+  const base=(t==='S'?['base','belly']:['belly']).flatMap(b=>exOf(tier,b,p.sex)).concat(t==='S'?[]:JOINTMENU);
+  const out=[],seen=new Set(),add=e=>{if(okFor(e,inj)&&!seen.has(e.name)){seen.add(e.name);out.push(e)}};
+  base.forEach(add);
+  if(out.length<6){const kn=inj.some(k=>K2.includes(k));
+    [JT.neck(4),JT.shoulder(n(5)),JT.chest(n(5)),sfArms(n(8)),sfPunch(old?30:45),
+     ...(kn?[oneLeg('左','ext',n(8)),oneLeg('右','ext',n(8)),oneLeg('左','knee',n(8)),oneLeg('右','knee',n(8))]:[R({...MENUS['70'].belly[1].src,reps:n(10)}),legExt(n(8))]),
+     altTwist(false),seatDraw(old?10:15),R({...rkAnkle(n(15)).src,guide:'ひざは動かさず、足首だけをゆっくり。'})].forEach(e=>{if(out.length<10)add(e)})}
+  return out;
+}
 function rawList(tier,b){
+  if(b==='safe')return safeList(tier);
   if(b==='rknee')return rkList(tier);
   if(b==='stand')return STAND[tier];
   if(b==='chair')return CHAIR[tier];
@@ -1006,6 +1056,7 @@ function rawList(tier,b){
 }
 const FEM={};
 function femList(tier,b){
+  if(b==='safe')return rawList(tier,b);
   const k=tier+b;if(FEM[k])return FEM[k];
   const old=+tier>=60;let list=rawList(tier,b).map(e=>e.name==='腕立て伏せ'?kneePush(e.src.reps,e.src.sets):e);
   if(['base','nbase','stand','chair'].includes(b))list=[...list,heelDrop(+tier>=70?10:old?15:20,old||b==='chair')];
@@ -1098,7 +1149,7 @@ function warmSteps(short){
   (short?WARMSHORT:WARMFULL).forEach(e=>e.build(W0,'normal','ウォームアップ'));W0.forEach(x=>x.warm=true);return W0;
 }
 const warmDur=short=>warmSteps(short).reduce((a,x)=>a+x.dur,0)+(short?8:12);
-const noExtra=p=>p.menu==='cool'||p.menu==='joint'||p.menu==='step'||p.menu==='rknee';
+const noExtra=p=>p.menu==='cool'||p.menu==='joint'||p.menu==='step'||p.menu==='rknee'||p.menu==='safe';
 function programSteps(p=cur()){
   let L=steps(p);const q=isQuick(p);
   if(p.warm!=='off'&&!noExtra(p))L=[...warmSteps(q),...L];
@@ -1140,6 +1191,7 @@ document.querySelectorAll('.seg[data-key]').forEach(g=>{
 function press(g,v){g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(v))))}
 function paint(){
   if(typeof vidPaint==='function')vidPaint();
+  if(typeof hcPaint==='function')hcPaint();
   const p=cur();
   const box=$('people');box.innerHTML='';
   people.forEach(q=>{const b=document.createElement('button');b.textContent=q.name;b.setAttribute('aria-pressed',String(q.id===p.id));
@@ -1162,14 +1214,15 @@ function paint(){
     const ol=document.createElement('ol');ol.className='steps';q.items.forEach(e=>{const li=document.createElement('li');li.textContent=e.name;ol.appendChild(li)});ex.appendChild(ol)}
   $('minsHint').textContent=isQuick(p)?`えらんだメニューの種目を順番に、${quickPlan(p).work}秒ずつ行います。回数ではなく、時間いっぱいリズムよく続けます。`:'時間を選ぶと、えらんだメニューの種目を順番に、決まった秒数ずつ行います。';
   if(!isQuick(p))blocks(p).forEach(b=>{
-    const h=document.createElement('h2');h.textContent=({base:'① ',belly:'② ',stand:'③ ',chair:'④ ',nbase:'⑤ ',nbelly:'⑤ ',cool:'⑥ ',joint:'⑦ ',step:'⑧ ',rknee:'⑨ '})[b]+CAT[b];ex.appendChild(h);
+    const h=document.createElement('h2');h.textContent=({base:'① ',belly:'② ',stand:'③ ',chair:'④ ',nbase:'⑤ ',nbelly:'⑤ ',cool:'⑥ ',joint:'⑦ ',step:'⑧ ',rknee:'⑨ ',safe:''})[b]+CAT[b]+(b==='safe'?`（${injName(p)}を休める）`:'');ex.appendChild(h);
+    if(b==='safe'){const n=document.createElement('p');n.className='hint';n.textContent=`「健康に問題はありませんか？」で選んだ「${injName(p)}」を使う種目を、今日の予定のメニューから除いています。少なくなったときは、座ってできる種目で補っています。痛めた所を守るため、ウォームアップとクールダウンは付けません。少しでも痛む種目は「この種目を飛ばす」で飛ばしてください。`;ex.appendChild(n)}
     if(b==='rknee'){const n=document.createElement('p');n.className='hint';n.textContent='右ひざを痛めたときのメニューです。椅子に座ったまま、上半身・おなか・左足だけを動かします。右ひざを曲げない、右足に体重をかけない、床にひざをつかない種目だけです。床に寝る種目も、起き上がるときにひざを使うので入れていません。ひざを守るため、ウォームアップとクールダウンは付けません。少しでも右ひざが痛む種目は、「この種目を飛ばす」で飛ばしてください。';ex.appendChild(n)}
     if(b==='step'){const n=document.createElement('p');n.className='hint';n.textContent='外を歩くかわりに、家の中でその場足踏みを10分。テレビを見ながらでもかまいません。少し息がはずむくらいが目安です。1日に1〜3回（朝・昼・夕方に分けてOK）。外を歩けた日は「今週の予定」の「外を歩いた」で記録できます。';ex.appendChild(n)}
     if(b==='joint'){const n=document.createElement('p');n.className='hint';n.textContent='関節を大きく、ゆっくり動かして、動く範囲を保ちます。朝のこわばりに（起きて少したってから）、長く座ったあとに。反動はつけず、痛くない範囲で。運動の最初に自動で付けるウォームアップは、この中の肩・股関節・足首です。';ex.appendChild(n)}
     if(b==='cool'){const n=document.createElement('p');n.className='hint';n.textContent='ストレッチだけをします。寝る前や、足がつりやすい日、運動のあとに。椅子を使うので、どの年代でもできます。運動の最後に自動で付けるクールダウンの4種に、股関節をやわらかくする「腰割り」を加えています（あぐらがかけない人に）。';ex.appendChild(n)}
     if(b==='chair'||b==='nbase'){const n=document.createElement('p');n.className='hint';n.textContent=b==='chair'?'壁につけた動かない椅子を使います。床に寝る種目はありません。ひざや腰が心配な人、雨の日にも。':(+p.tier>=40?'この年代のメニューには、もともと跳ぶ種目がありません。いつもの基本＋おなかと同じ内容です。':'跳ぶ種目を跳ばない形に置きかえています（ジャンプスクワット→スクワット、バーピー→ジャンプなし、ジャンピングジャック→ステップジャック）。夜やマンションでも。');ex.appendChild(n)}
     if(b==='stand'){const n=document.createElement('p');n.className='hint';n.textContent='床に寝たり椅子に座ったりせず、跳ばないので、外出先や旅先でもできます。手すりや壁があれば支えにしてください。';ex.appendChild(n)}
-    if(!['stand','chair','cool','joint','step','rknee'].includes(b)&&p.sex==='f'&&b===blocks(p)[0]){const n=document.createElement('p');n.className='hint';n.textContent='女性向けに、腕立て伏せをひざつきにし、かかと落とし（骨を丈夫に）と骨盤底筋トレ（尿もれ予防）を入れています。';ex.appendChild(n)}
+    if(!['stand','chair','cool','joint','step','rknee','safe'].includes(b)&&p.sex==='f'&&b===blocks(p)[0]){const n=document.createElement('p');n.className='hint';n.textContent='女性向けに、腕立て伏せをひざつきにし、かかと落とし（骨を丈夫に）と骨盤底筋トレ（尿もれ予防）を入れています。';ex.appendChild(n)}
     exOf(p.tier,b,p.sex).forEach(e=>{
       const d=document.createElement('div');d.className='ex';
       const t=document.createElement('b');t.textContent=`${e.name}　${e.count(p.level)}`;
@@ -1534,7 +1587,7 @@ const W={'10':8,'20':10,'30':8,'40':6,'50':4,'60':2,'70':1};
 const fullDurCache={};
 function ptsOf(tier,menu,level,mins){
   /* 時間指定と「立ったまま」は、①＋②両方をやった時間に対する割合でポイントを出す */
-  if((mins&&mins!=='full')||menu==='stand'||menu==='chair'||menu==='rknee'||menu==='cool'||menu==='joint'||menu==='step'){const k=tier;if(fullDurCache[k]==null)fullDurCache[k]=steps({tier,menu:'both',level:'normal'}).reduce((a,x)=>a+x.dur,0);
+  if((mins&&mins!=='full')||menu==='stand'||menu==='chair'||menu==='rknee'||menu==='safe'||menu==='cool'||menu==='joint'||menu==='step'){const k=tier;if(fullDurCache[k]==null)fullDurCache[k]=steps({tier,menu:'both',level:'normal'}).reduce((a,x)=>a+x.dur,0);
     const sec=mins&&mins!=='full'?+mins*60:steps({tier,menu,level:'normal'}).reduce((a,x)=>a+x.dur,0);
     return Math.round(W[tier]*LV[level]*Math.min(1,sec/fullDurCache[k])*(menu==='cool'||menu==='joint'?.5:1)*10)/10}
   return Math.round(W[tier]*(menu==='both'||menu==='nojump'?1:.5)*LV[level]*10)/10}
@@ -1701,7 +1754,7 @@ $('calNext').onclick=()=>{if(calOff<0){calOff++;calSel=null;calendar()}};
 const WKP={'2':'SLRSLWR','3':'SLSLSWR','O':'SLSLSLR'};
 const moveMin=(pid,d)=>Math.round(dayLogs(pid,d).filter(l=>['step','walk','bike'].includes(l.menu)).reduce((a,l)=>a+(l.sec||0),0)/60);
 const WKT={S:'筋トレ',L:'かるい',W:'歩く',R:'休み'};
-const STRM=['both','base','chair','nojump','nbase','camera','rknee'];
+const STRM=['both','base','chair','nojump','nbase','camera','rknee','safe'];
 const wkOf=p=>(p.wk&&/^[SLWR]{7}$/.test(p.wk))?p.wk:WKP['3'];
 const LO=x=>{if(x&&typeof x==='object')return x;const a=String(x).split('|');return {d:a[0],tier:a[1],menu:a[2],level:a[3],pts:+a[4],t:+a[5]||0}};
 const dayLogs=(pid,d)=>(logs[pid]||[]).map(LO).filter(l=>l.d===d);
@@ -1733,7 +1786,7 @@ function vidPaint(){
   vids.forEach(v=>{const b=document.createElement('button');b.dataset.v=v.id;b.textContent=v.name;b.onclick=()=>{vidCur=v.id;store.set('kt-vidcur',vidCur);vidPaint();vidLoad()};list.appendChild(b)});
   press(list,vidCur||'');
   $('vidOpen').href=vidCur?`https://www.youtube.com/watch?v=${vidCur}`:'#';
-  const p=cur();$('vidKnee').textContent=p.rknee?'右ひざお休み中です。動画の中で、しゃがむ・ひざを深く曲げる・跳ぶ・片足立ちの場面は、座ったまま上半身だけ動かすか、見るだけにしてください。痛みが出たらすぐやめます。':'';$('vidKnee').hidden=!p.rknee;
+  const p=cur();$('vidKnee').textContent=injOf(p).length?`${injName(p)}を痛めています。動画の中で、その所を使う場面は飛ばすか、見るだけにしてください。痛みが出たらすぐやめます。`:p.rknee?'右ひざお休み中です。動画の中で、しゃがむ・ひざを深く曲げる・跳ぶ・片足立ちの場面は、座ったまま上半身だけ動かすか、見るだけにしてください。痛みが出たらすぐやめます。':'';$('vidKnee').hidden=!injOf(p).length;
   $('vidBtns').innerHTML=[5,10,15,20,30].map(m=>`<button class="ghost" data-m="${m}">${m}分</button>`).join('');
   $('vidBtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{
     if(!b.dataset.c){$('vidBtns').querySelectorAll('button').forEach(x=>{delete x.dataset.c;x.textContent=x.dataset.m+'分'});b.dataset.c='1';b.textContent=`${b.dataset.m}分を記録する`;$('vidMsg').textContent='もう一度押すと記録します。';return}
@@ -1751,9 +1804,25 @@ if($('vidAdd'))$('vidAdd').onclick=()=>{const id=ytId($('vidUrl').value);if(!id)
   vidCur=id;store.set('kt-videos',vids);store.set('kt-vidcur',vidCur);$('vidUrl').value='';$('vidName').value='';$('vidMsg').textContent=`「${nm}」を追加しました。`;vidPaint();vidLoad()};
 if($('vidDel'))$('vidDel').onclick=()=>{const b=$('vidDel');if(!vidCur)return;if(!b.dataset.c){b.dataset.c='1';b.textContent='もう一度押すと消します';setTimeout(()=>{delete b.dataset.c;b.textContent='いま選んでいる動画を一覧から消す'},4000);return}
   delete b.dataset.c;b.textContent='いま選んでいる動画を一覧から消す';vids=vids.filter(v=>v.id!==vidCur);vidCur=vids[0]&&vids[0].id;store.set('kt-videos',vids);store.set('kt-vidcur',vidCur||'');vidPaint();vidLoad()};
+const hcToday=p=>p.hc&&p.hc.d===dkey(new Date())?p.hc.v:null;
+const HCMSG={ok:'いつもどおりの予定で始めましょう。',
+  tired:'今日は強さを「かるめ」にします。眠い・だるいときは、⑦関節ほぐしや⑥ストレッチだけでも十分です。',
+  sick:'今日は運動を休みましょう。熱・めまい・胸の痛み・息苦しさがあるときに運動すると危険です。胸の痛みや息苦しさが続くとき、急に強くなったときは、すぐに医療機関へ。'};
+function hcPaint(){const p=cur();if(!$('hcSeg'))return;const inj=injOf(p);let v=hcToday(p);if(!v&&inj.length)v='pain';
+  press($('hcSeg'),v||'');$('hcTitle').textContent=v?`今日の${p.name}さんの体の調子`:'健康に問題はありませんか？';
+  $('injBox').hidden=v!=='pain';$('injSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',inj.includes(b.dataset.v)?'true':'false'));
+  $('hcMsg').textContent=!v?'運動を始める前に、今日の体の調子を選んでください。':v==='pain'?(inj.length?`「${injName(p)}」を使わない種目を選んで、今日の予定にします。治るまで選んだままになります。治ったら押して外すか、「問題ありません」を押してください。`:'痛めているところを押してください。'):HCMSG[v]}
+if($('hcSeg'))$('hcSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=cur(),v=b.dataset.v;
+  p.hc={d:dkey(new Date()),v};if(v==='ok'){p.inj=[];p.rknee=0;if(p.menu==='rknee'||p.menu==='safe')p.menu='both'}
+  savePeople();paint();if(v!=='pain')say(`${p.name}さん、${({ok:'今日もいつもどおりいきましょう。',tired:'今日はかるめにします。',sick:'今日は運動を休みましょう。お大事にしてください。'})[v]}`)});
+if($('injSeg'))$('injSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=cur(),k=b.dataset.v;let a=injOf(p);
+  a=a.includes(k)?a.filter(x=>x!==k):[...a,k];p.inj=a;p.rknee=0;p.hc={d:dkey(new Date()),v:a.length?'pain':'ok'};if(!a.length&&(p.menu==='rknee'||p.menu==='safe'))p.menu='both';
+  savePeople();paint();say(a.length?`${injName(p)}を休めるメニューにします。`:'痛いところはなしにしました。')});
 function planSettings(p,t,back){
+  if(hcToday(p)==='tired')back=true;
+  if(injOf(p).length)return {menu:'safe',level:back||t!=='S'?'light':'normal',warm:'off',cool:'off',mins:'full'};
   if(p.rknee)return {menu:'rknee',level:back||t!=='S'?'light':'normal',warm:'off',cool:'off',mins:'full'};
-  const sm=STRM.includes(p.menu)&&p.menu!=='camera'&&p.menu!=='rknee'?p.menu:'both';
+  const sm=STRM.includes(p.menu)&&!['camera','rknee','safe'].includes(p.menu)?p.menu:'both';
   const lv=back?'light':(p.level==='hard'?'hard':p.level||'normal');
   if(t==='S')return {menu:sm,level:lv,warm:'on',cool:'on',mins:'full'};
   if(t==='L')return {menu:'belly',level:back?'light':'normal',warm:'on',cool:'off',mins:'full'};
@@ -1780,17 +1849,17 @@ function planPanel(){
     L:['朝は⑦関節ほぐしで体をほぐし、昼か夜に②おなかを。','おなかは毎日やってもかまいません。上体起こしの回数アップにつながります。',...(campOn(p)&&p.camp.goal==='belly'?['おなか作戦中：1日合計30分くらい動きましょう。外を歩ける日は外を、歩けない日は⑧足踏み10分を1〜3回（分けてOK）。下で選べます。脂肪を燃やすのは、こうした動く時間と食事です。']:[])],
     W:['外を歩ける日は20〜40分、歩けない日は家の中で⑧足踏み10分を2〜3回。下でどちらかを選べます。','外を歩くときは、少し速めに、腕を振って。'],
     R:['筋トレは休みます。筋肉は、休んでいる間に修理されて強くなります。疲れを感じなくても、筋肉の中では修理が進んでいます。','物足りない日は、ゆっくりの散歩や自転車（20〜30分、会話ができる速さ）と、⑥ストレッチ・腰割りはやってかまいません（「動く休養」）。','寝る前に⑥ストレッチをすると、足がつりにくくなります。']}[tp.t];
-  const rk=!!p.rknee;
-  const nameX=rk?'右ひざお休み中：⑨ 右ひざお休み（座ってできる）':name;
-  const tipsX=rk?['椅子に座ったまま、上半身・おなか・左足だけを動かします。右ひざは曲げず、右足に体重をかけません。','階段、しゃがむ動き、走ること、自転車は、痛みが消えるまで休みましょう。歩くのは、痛みが出ない範囲で短めに。','痛めて2〜3日は、お風呂のあとなどに右ひざを冷やしたり、横になるときにクッションで少し高くしたりすると楽になります。','腫れる・熱をもつ・ひざがぐらつく・曲げ伸ばしができない・1〜2週間たってもよくならないときは、整形外科で診てもらってください。']:tips;
+  const inj=injOf(p),rk=inj.length>0,sick=hcToday(p)==='sick',kn=inj.some(k=>K2.includes(k));
+  const nameX=sick?'今日は運動を休む日にしましょう':rk?`${({S:'筋トレの日',L:'かるい日',W:'歩く日',R:'休みの日'})[tp.t]}：${injName(p)}を休めるメニュー`:name;
+  const tipsX=sick?[HCMSG.sick,'よくなったら、「健康に問題はありませんか？」で選び直してください。']:rk?[`今日の予定のメニューから、${injName(p)}を使う種目を除いています。少しでも痛む種目は飛ばしてください。`,...(kn?['椅子に座ったまま、上半身・おなか・左足だけを動かします。右ひざは曲げず、右足に体重をかけません。','階段、しゃがむ動き、走ること、自転車は、痛みが消えるまで休みましょう。歩くのは、痛みが出ない範囲で短めに。','痛めて2〜3日は、お風呂のあとなどに右ひざを冷やしたり、横になるときにクッションで少し高くしたりすると楽になります。','腫れる・熱をもつ・ひざがぐらつく・曲げ伸ばしができない・1〜2週間たってもよくならないときは、整形外科で診てもらってください。']:[]),...(inj.includes('back')?['腰・背中：重い物を持つ、前かがみ、ひねる動きは控えめに。足のしびれ、じっとしていても痛むときは整形外科へ。']:[]),...(inj.includes('shoulder')?['肩・腕・手首：腕を頭より上に上げる動き、手をついて体重をかける動きは休みます。']:[]),...(inj.includes('neck')?['首：首を回したり、強く倒したりしないように。腕のしびれがあるときは整形外科へ。']:[]),'痛みが強くなる、1〜2週間たってもよくならないときは、医療機関で診てもらってください。']:tips;
   const L=(logs[p.id]||[]).map(LO),tl=(tests[p.id]||[]),lt=tl.length?tl.map(x=>x.d).sort().slice(-1)[0]:null,testDue=!lt||dBetween(lt,today)>=28;
   $('todayCard').innerHTML=`<span class="hint">今日（${fmtD(today)}）の${esc(p.name)}さん</span><h3>${tp.done?'✓ ':''}${esc(nameX)}</h3>
     ${tp.done?'<p><b>今日の予定は終わりました。おつかれさまでした。</b></p>':''}
     ${tp.why?`<p>${esc(tp.why)}</p>`:''}${tp.back?`<p>${tp.gap}日ぶりの運動です。体を慣らすため、今日は「かるめ」から始めましょう。</p>`:''}
     <ul>${tipsX.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
-    <p>${rk?`<button class="link" id="rkOff">右ひざが治ったので、ふだんの予定にもどす</button>`:`<button class="link" id="rkOn">右ひざが痛いときは、こちら（毎日の予定を「⑨ 右ひざお休み」にする）</button>`}</p>
+    ${rk?`<p><button class="link" id="rkOff">治ったので、ふだんの予定にもどす</button></p>`:''}
     ${testDue?`<p><b>${lt?'前回の体力測定から4週間たちました。':'まだ体力測定をしていません。'}</b>今日か近いうちに体力測定（約3分）を。 <button class="link" id="tdTest">体力測定へ</button></p>`:''}
-    ${tp.done||tp.t==='W'?'':`<button class="big" id="tdUse">はじめる</button>`}
+    ${sick||(tp.t==='W'&&!rk)?'':`<button class="big" id="tdUse">${tp.done?'もう一度はじめる':'はじめる'}</button>`}
     ${(()=>{const mm=moveMin(p.id,today),bel=campOn(p)&&p.camp.goal==='belly'&&tp.t!=='R',mv=tp.t==='W'||(tp.t==='L'&&bel);
       return `${mv?`<div><b>今日の動き方を選んでください</b>（どちらでもOK・組み合わせてもOK）</div>
       <div class="seg" id="mvSeg"><button data-v="step">家の中で⑧足踏み10分</button><button data-v="walk">外を歩く</button><button data-v="bike">自転車</button></div>`
@@ -1802,7 +1871,7 @@ function planPanel(){
       ${mm||bel?`<p>今日の足踏み・歩き・自転車：<b>${mm}分</b>${bel?`　（目安 30分${mm>=30?'　✓ できました':`、あと${30-mm}分`}）`:''}</p>`:''}`})()}`;
   if($('tdUse'))$('tdUse').onclick=()=>{Object.assign(p,st);savePeople();paint();$('startBtn').click();return;setTimeout(()=>$('menuPanel').scrollIntoView({block:'start'}),60)};
   if($('rkOn'))$('rkOn').onclick=()=>{p.rknee=1;savePeople();paint();say(`${p.name}さん、右ひざお休み中にしました。治るまで、毎日の予定は、座ってできる右ひざお休みメニューになります。`)};
-  if($('rkOff'))$('rkOff').onclick=()=>{p.rknee=0;if(p.menu==='rknee')p.menu='both';savePeople();paint();say('右ひざお休みを終わりにしました。はじめの数日は、強さをかるめにして、少しずつもどしましょう。')};
+  if($('rkOff'))$('rkOff').onclick=()=>{p.rknee=0;p.inj=[];p.hc={d:dkey(new Date()),v:'ok'};if(p.menu==='rknee'||p.menu==='safe')p.menu='both';savePeople();paint();say('痛いところのお休みを終わりにしました。はじめの数日は、強さをかるめにして、少しずつもどしましょう。')};
   if($('tdTest'))$('tdTest').onclick=()=>$('fitBtn').scrollIntoView({block:'center'});
   const setKind=k=>{wbKind=k;press($('wbKind'),k);$('walkStart').textContent=k==='bike'?'自転車をこぎ始める（時間・距離・速さを計る）':'歩き始める（時間・歩数・距離を計る）';
     $('wbManual').textContent=k==='bike'?'計らずに乗ったときは、時間だけ記録：':'計らずに歩いたときは、時間だけ記録：';
@@ -2066,7 +2135,7 @@ function campForm(p){
   $('exWrap').appendChild($('exList'));$('exList').className='';
   const pick=(sel)=>[...home.children].find(e=>e.matches&&e.matches(sel));
   const map={
-    today:['header.stage','#joinPanel','section[aria-label="だれがやりますか"]','#todaySec'],
+    today:['header.stage','#joinPanel','section[aria-label="だれがやりますか"]','#hcSec','#todaySec'],
     menu:['#menuPanel','#vidPanel'],
     rec:['section[aria-label="獲得ポイント"]','section[aria-label="今月の記録"]','section[aria-label="体力測定"]'],
     goal:['#campPanel','section[aria-label="目標"]'],
@@ -2122,7 +2191,7 @@ const METS=[['スクワット（うしろに椅子）',3.5],['ジャンプスク
   ['ヒップリフト',3.5],['立って上半身ひねり',3.5],['座って上半身ひねり',2.8],['座って膝上げ',2.8],['ドローイン',2.3],['片脚立ち',2.3],['内もものストレッチ',2.3],['太もも前のストレッチ',2.3],['太もも裏のストレッチ',2.3],['ふくらはぎのストレッチ',2.3],['かかと落とし',3.5],['その場足踏み',3.5],['腕を振って足踏み',3.8],['左右ステップ',3.8],['ゆっくり足踏み',2.5],['腰割り',3.0],['首の横たおし',2],['肩回し',2.5],['胸ひらき',2.5],['股関節回し',2.8],['ひざの曲げ伸ばし',2.5],['足首回し',2],['骨盤底筋トレ',1.8],['座ってバンザイ',2.5],['座ってパンチ',3.0],['足首の曲げ伸ばし',1.8]];
 const metOf=st=>{if(st.k==='prep'||st.k==='rest')return 1.3;const m=METS.find(([n])=>st.title.startsWith(n));return m?m[1]:3.5};
 const netCache={};
-function netMetH(tier,menu,level,mins,sex){const k=tier+menu+level+(mins||'')+(sex||'');if(netCache[k]==null)netCache[k]=steps({tier,menu,level,mins,sex}).reduce((a,st)=>a+(metOf(st)-1)*st.dur/3600,0);return netCache[k]}
+function netMetH(tier,menu,level,mins,sex){const k=tier+menu+level+(mins||'')+(sex||'');if(netCache[k]==null||menu==='safe')netCache[k]=steps({tier,menu,level,mins,sex}).reduce((a,st)=>a+(metOf(st)-1)*st.dur/3600,0);return netCache[k]}
 const kgOf=q=>q&&q.weight?q.weight:(q&&q.sex==='f'?52:q&&q.sex==='m'?65:58);
 const sessKcal=(tier,menu,level,mins,q)=>1.05*netMetH(tier,menu,level,mins,q&&q.sex)*kgOf(q);
 const logKc=(l,q)=>l.kc!=null?l.kc:sessKcal(l.tier,l.menu,l.level,l.mins,q);
