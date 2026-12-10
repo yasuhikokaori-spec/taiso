@@ -399,6 +399,7 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
       <button id="m-belly" data-v="belly"><b>② おなか</b><small>腹筋・体幹</small></button><button id="m-chair" data-v="chair"><b>④ 椅子中心</b><small>ひざにやさしい</small></button>
       <button id="m-nojump" data-v="nojump"><b>⑤ ジャンプなし</b><small>静かにできる</small></button>
       <div class="mgrp">痛いところがあるとき</div>
+      <button id="m-kneefit" data-v="kneefit"><b>⑩ ひざを強くする</b><small>ひざにやさしい筋トレ</small></button>
       <button id="m-rknee" data-v="rknee"><b>⑨ 右ひざお休み</b><small>右ひざを使わない</small></button>
       <div class="mgrp">かるく動く</div>
       <button id="m-step" data-v="step"><b>⑧ 足踏み10分</b><small>家の中で歩くかわり</small></button><button id="m-stand" data-v="stand"><b>③ 立ったまま</b><small>外出先でも</small></button>
@@ -533,11 +534,12 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 
   <section class="panel" aria-label="バージョン情報">
     <details class="guide-d">
-      <summary><h2>バージョン 5.8<small class="vdate">（2026年12月10日）</small></h2></summary>
+      <summary><h2>バージョン 5.9<small class="vdate">（2026年12月10日）</small></h2></summary>
       <div class="gd">
         <div class="tbl"><table>
           <thead><tr><th>版</th><th>日付</th><th>おもな変更</th></tr></thead>
           <tbody>
+            <tr><th>5.9</th><td>12/10</td><td>⑩ ひざを強くする を追加（座って足伸ばし5秒キープ、ブリッジ、脚の横上げ・うしろ上げ、浅い椅子スクワット、いすにつかまって片足立ち30秒）</td></tr>
             <tr><th>5.8</th><td>12/10</td><td>「痛いところを休めるメニュー」で、関節をほぐす種目（首・肩・胸）が後ろになっていたのを直し、最初に行うようにした</td></tr>
             <tr><th>5.7</th><td>12/9</td><td>痛めたところの「右ひざ・左ひざ」を「右足・左足」に。足を痛めた日、疲れ・寝不足の日、熱などの日は「外を歩く・自転車」を出さない。「動画を見ながら体操」を題名と長さの一覧にし、押すとその下で開いて再生する</td></tr>
             <tr><th>5.6</th><td>12/9</td><td>「きょう」に「健康に問題はありませんか？」を追加。痛めた所（右ひざ・左ひざ・腰・肩・首）を選ぶと、その所を使う種目を除いたメニューを今日の予定にする。疲れている日はかるめ、熱・めまいなどの日は休み。予定が終わっても「もう一度はじめる」で始められる</td></tr>
@@ -904,7 +906,7 @@ const MENUS={
    march(60),
    altTwist(true)]}
 };
-const CAT={base:'基本メニュー',belly:'おなかメニュー',stand:'立ったままメニュー',chair:'椅子中心メニュー',nbase:'基本（ジャンプなし）',nbelly:'おなか（ジャンプなし）',cool:'ストレッチ（クールダウン）',joint:'関節ほぐし（ウォームアップ）',step:'足踏み（家の中で10分）',rknee:'右ひざお休み',safe:'痛いところを休めるメニュー',video:'動画で体操',walk:'外歩き',bike:'自転車'};
+const CAT={base:'基本メニュー',belly:'おなかメニュー',stand:'立ったままメニュー',chair:'椅子中心メニュー',nbase:'基本（ジャンプなし）',nbelly:'おなか（ジャンプなし）',cool:'ストレッチ（クールダウン）',joint:'関節ほぐし（ウォームアップ）',step:'足踏み（家の中で10分）',rknee:'右ひざお休み',kneefit:'ひざを強くするメニュー',safe:'痛いところを休めるメニュー',video:'動画で体操',walk:'外歩き',bike:'自転車'};
 /* ---- 立ったまま（外出先）：床・椅子を使わず、跳ばない。手すりや壁があれば支えにする ---- */
 const heelRaise=(reps,support)=>R({name:'かかと上げ',pic:'heel',reps,desc:support?'手すりや壁に手を添えて、かかとを上げて2秒キープ。':'かかとを真上に上げて2秒キープ、ゆっくり下ろす。',
   prepGuide:support?'手すりや壁に軽く手を添え、足を肩幅に開いて立ちます。':'足を肩幅に開いてまっすぐ立ちます。',prepSay:'かかと上げです。足を肩幅に開いて立ちましょう。',
@@ -1017,7 +1019,7 @@ const USES={'かかと上げ':K2,'かかと落とし':K2,'その場もも上げ'
  'マウンテンクライマー':[...K2,'shoulder','back'],'バーピー':[...K2,'shoulder','back'],'バーピー（ジャンプなし）':[...K2,'shoulder','back'],'ジャンピングジャック':[...K2,'shoulder'],'ステップジャック':[...K2,'shoulder'],
  'スクワット':[...K2,'back'],'スクワット（うしろに椅子）':K2,'椅子スクワット':K2,'ジャンプスクワット':[...K2,'back'],'ランジ':[...K2,'back'],'ヒップリフト':[...K2,'back'],'腰割り':[...K2,'back'],'片脚立ち':K2,
  '立ってもも上げ':K2,'座って膝上げ':K2,'座って足伸ばし':K2,'座って膝上げ（左足だけ）':['lknee'],'座って足伸ばし（左足だけ）':['lknee'],'座って膝上げ（右足だけ）':['rknee'],'座って足伸ばし（右足だけ）':['rknee'],
- '座ってバンザイ':['shoulder'],'座ってパンチ':['shoulder'],'肩回し':['shoulder'],'胸ひらき':['shoulder','neck'],'首の横たおし':['neck'],'立って上半身ひねり':['back',...K2],'座って上半身ひねり':['back'],'ドローイン':[],'足首の曲げ伸ばし':K2,'骨盤底筋トレ':[]};
+ '座ってバンザイ':['shoulder'],'座って足伸ばし（5秒キープ）':K2,'ブリッジ':[...K2,'back'],'脚の横上げ':K2,'脚のうしろ上げ':[...K2,'back'],'浅い椅子スクワット':K2,'座ってパンチ':['shoulder'],'肩回し':['shoulder'],'胸ひらき':['shoulder','neck'],'首の横たおし':['neck'],'立って上半身ひねり':['back',...K2],'座って上半身ひねり':['back'],'ドローイン':[],'足首の曲げ伸ばし':K2,'骨盤底筋トレ':[]};
 const injOf=p=>{const a=new Set(Array.isArray(p&&p.inj)?p.inj:[]);if(p&&p.rknee)a.add('rknee');return [...a].filter(k=>INJN[k])};
 const injName=p=>injOf(p).map(k=>INJN[k]).join('・');
 const okFor=(e,inj)=>!(USES[e.name]||[]).some(k=>inj.includes(k));
@@ -1045,7 +1047,32 @@ function safeList(tier){
   const WU=['首の横たおし','肩回し','胸ひらき','股関節回し','ひざの曲げ伸ばし','足首回し'];
   return [...out.filter(e=>WU.includes(e.name)).sort((a,b)=>WU.indexOf(a.name)-WU.indexOf(b.name)),...out.filter(e=>!WU.includes(e.name))];
 }
+/* ---- ⑩ ひざを強くする：ひざのまわりの筋肉（太もも前・お尻・太もも裏）とバランス。ひざに負担の少ない形で ---- */
+const kfLegExt=n=>R({name:'座って足伸ばし（5秒キープ）',pic:'legext',reps:n,alt:true,desc:'いすに座って片足をまっすぐ伸ばし、5秒止める。太ももの前を鍛えます。ひざへの負担はほとんどありません。',
+  prepGuide:'いすに深く座って背すじを伸ばし、手は太ももか座面の横に。両足は床につけます。',prepSay:'座って足伸ばしです。片足をまっすぐ伸ばして、5秒止めます。左右交互に行います。',
+  ph:[{d:2,label:'右足をまっすぐ伸ばす',g:'up'},{d:5,label:'5秒止める（つま先を自分のほうへ）',g:'hold',say:'止めて'},{d:2,label:'ゆっくり下ろす',g:'down'},
+      {d:2,label:'左足をまっすぐ伸ばす',g:'up',say:'左'},{d:5,label:'5秒止める（つま先を自分のほうへ）',g:'hold',say:'止めて'},{d:2,label:'ゆっくり下ろす',g:'down'}],
+  guide:'ひざをしっかり伸ばし、太ももの前に力が入っているのを感じて。上体はうしろに倒しません。',sayRep:r=>`${r}、右`});
+const kfBridge=n=>R({name:'ブリッジ',pic:'hiplift',reps:n,desc:'あおむけでひざを立て、お尻を持ち上げて2秒止める。お尻と太ももの後ろを鍛えます。',
+  prepGuide:'あおむけに寝て、ひざを立てます。足は腰幅、両手は体の横に。',prepSay:'ブリッジです。あおむけに寝て、ひざを立てましょう。',
+  ph:[{d:2,label:'お尻を締めながら持ち上げる',g:'up'},{d:2,label:'キープ',g:'hold'},{d:3,label:'ゆっくり下ろす',g:'down'}],
+  guide:'肩からひざまで一直線になるまで。腰を反らせすぎないように。ひざが内側に入らないように。'});
+const kfSide=n=>R({name:'脚の横上げ',reps:n,alt:true,desc:'いすの背につかまって立ち、脚を横にゆっくり上げて下ろす。お尻の横を鍛え、ひざがぐらつくのを防ぎます。',
+  prepGuide:'いすの背に両手でつかまって、まっすぐ立ちます。',prepSay:'脚の横上げです。いすの背につかまって、まっすぐ立ちましょう。',
+  ph:[{d:2,label:'右脚を横にゆっくり上げる',g:'up'},{d:1,label:'キープ',g:'hold'},{d:2,label:'ゆっくり下ろす',g:'down'},
+      {d:2,label:'左脚を横にゆっくり上げる',g:'up',say:'左'},{d:1,label:'キープ',g:'hold'},{d:2,label:'ゆっくり下ろす',g:'down'}],
+  guide:'つま先は正面のまま。上体を横に倒さず、少しだけ上げれば十分です。',sayRep:r=>`${r}、右`});
+const kfBack=n=>R({name:'脚のうしろ上げ',reps:n,alt:true,desc:'いすの背につかまって立ち、ひざを伸ばしたまま脚をうしろへ上げる。お尻と太ももの後ろを鍛えます。',
+  prepGuide:'いすの背に両手でつかまって、まっすぐ立ちます。',prepSay:'脚のうしろ上げです。いすの背につかまって、まっすぐ立ちましょう。',
+  ph:[{d:2,label:'右脚をうしろへ上げる',g:'up'},{d:1,label:'キープ',g:'hold'},{d:2,label:'ゆっくり下ろす',g:'down'},
+      {d:2,label:'左脚をうしろへ上げる',g:'up',say:'左'},{d:1,label:'キープ',g:'hold'},{d:2,label:'ゆっくり下ろす',g:'down'}],
+  guide:'腰を反らせず、少しだけ上げれば十分です。お尻に力が入っているのを感じて。',sayRep:r=>`${r}、右`});
+const kfSquat=(n,sets)=>R({name:'浅い椅子スクワット',pic:'squat',reps:n,sets,rest:30,desc:'いすから立ち上がって座る。ひざがつま先より前に出ず、内側に入らないように。痛まない深さで止めます。',
+  prepGuide:'いすに浅く座り、足を肩幅に。つま先とひざは同じ向きに。両腕は前に伸ばします。',prepSay:'浅い椅子スクワットです。いすに浅く座り、足を肩幅に開きましょう。ひざが痛むときは、痛まない深さで止めます。',
+  ph:P2(2,3,'立ち上がる','お尻を引いて、ゆっくり座る'),guide:'ひざがつま先より前に出ないように、内側に入らないように。痛みが出たら、そこで止めます。'});
+const KNEEFIT=[kfLegExt(10),kfBridge(10),kfSide(10),kfBack(10),kfSquat(10,2),balance(30,true)];
 function rawList(tier,b){
+  if(b==='kneefit')return KNEEFIT;
   if(b==='safe')return safeList(tier);
   if(b==='rknee')return rkList(tier);
   if(b==='stand')return STAND[tier];
@@ -1216,7 +1243,8 @@ function paint(){
     const ol=document.createElement('ol');ol.className='steps';q.items.forEach(e=>{const li=document.createElement('li');li.textContent=e.name;ol.appendChild(li)});ex.appendChild(ol)}
   $('minsHint').textContent=isQuick(p)?`えらんだメニューの種目を順番に、${quickPlan(p).work}秒ずつ行います。回数ではなく、時間いっぱいリズムよく続けます。`:'時間を選ぶと、えらんだメニューの種目を順番に、決まった秒数ずつ行います。';
   if(!isQuick(p))blocks(p).forEach(b=>{
-    const h=document.createElement('h2');h.textContent=({base:'① ',belly:'② ',stand:'③ ',chair:'④ ',nbase:'⑤ ',nbelly:'⑤ ',cool:'⑥ ',joint:'⑦ ',step:'⑧ ',rknee:'⑨ ',safe:''})[b]+CAT[b]+(b==='safe'?`（${injName(p)}を休める）`:'');ex.appendChild(h);
+    const h=document.createElement('h2');h.textContent=({base:'① ',belly:'② ',stand:'③ ',chair:'④ ',nbase:'⑤ ',nbelly:'⑤ ',cool:'⑥ ',joint:'⑦ ',step:'⑧ ',rknee:'⑨ ',kneefit:'⑩ ',safe:''})[b]+CAT[b]+(b==='safe'?`（${injName(p)}を休める）`:'');ex.appendChild(h);
+    if(b==='kneefit'){const n=document.createElement('p');n.className='hint';n.textContent='ひざのまわりの筋肉（太もも前・お尻・太もも裏）とバランスを鍛えて、ひざを守ります。どの年代でも同じ内容で、回数は「強さ」で変わります。痛みが出る種目は「この種目を飛ばす」で飛ばしてください。'+(injOf(p).some(k=>K2.includes(k))?'　いま足を痛めている設定です。痛みが引いてから始めましょう。':'');ex.appendChild(n)}
     if(b==='safe'){const n=document.createElement('p');n.className='hint';n.textContent=`「健康に問題はありませんか？」で選んだ「${injName(p)}」を使う種目を、今日の予定のメニューから除いています。少なくなったときは、座ってできる種目で補っています。痛めた所を守るため、ウォームアップとクールダウンは付けません。少しでも痛む種目は「この種目を飛ばす」で飛ばしてください。`;ex.appendChild(n)}
     if(b==='rknee'){const n=document.createElement('p');n.className='hint';n.textContent='右ひざを痛めたときのメニューです。椅子に座ったまま、上半身・おなか・左足だけを動かします。右ひざを曲げない、右足に体重をかけない、床にひざをつかない種目だけです。床に寝る種目も、起き上がるときにひざを使うので入れていません。ひざを守るため、ウォームアップとクールダウンは付けません。少しでも右ひざが痛む種目は、「この種目を飛ばす」で飛ばしてください。';ex.appendChild(n)}
     if(b==='step'){const n=document.createElement('p');n.className='hint';n.textContent='外を歩くかわりに、家の中でその場足踏みを10分。テレビを見ながらでもかまいません。少し息がはずむくらいが目安です。1日に1〜3回（朝・昼・夕方に分けてOK）。外を歩けた日は「今週の予定」の「外を歩いた」で記録できます。';ex.appendChild(n)}
@@ -1224,7 +1252,7 @@ function paint(){
     if(b==='cool'){const n=document.createElement('p');n.className='hint';n.textContent='ストレッチだけをします。寝る前や、足がつりやすい日、運動のあとに。椅子を使うので、どの年代でもできます。運動の最後に自動で付けるクールダウンの4種に、股関節をやわらかくする「腰割り」を加えています（あぐらがかけない人に）。';ex.appendChild(n)}
     if(b==='chair'||b==='nbase'){const n=document.createElement('p');n.className='hint';n.textContent=b==='chair'?'壁につけた動かない椅子を使います。床に寝る種目はありません。ひざや腰が心配な人、雨の日にも。':(+p.tier>=40?'この年代のメニューには、もともと跳ぶ種目がありません。いつもの基本＋おなかと同じ内容です。':'跳ぶ種目を跳ばない形に置きかえています（ジャンプスクワット→スクワット、バーピー→ジャンプなし、ジャンピングジャック→ステップジャック）。夜やマンションでも。');ex.appendChild(n)}
     if(b==='stand'){const n=document.createElement('p');n.className='hint';n.textContent='床に寝たり椅子に座ったりせず、跳ばないので、外出先や旅先でもできます。手すりや壁があれば支えにしてください。';ex.appendChild(n)}
-    if(!['stand','chair','cool','joint','step','rknee','safe'].includes(b)&&p.sex==='f'&&b===blocks(p)[0]){const n=document.createElement('p');n.className='hint';n.textContent='女性向けに、腕立て伏せをひざつきにし、かかと落とし（骨を丈夫に）と骨盤底筋トレ（尿もれ予防）を入れています。';ex.appendChild(n)}
+    if(!['stand','chair','cool','joint','step','rknee','safe','kneefit'].includes(b)&&p.sex==='f'&&b===blocks(p)[0]){const n=document.createElement('p');n.className='hint';n.textContent='女性向けに、腕立て伏せをひざつきにし、かかと落とし（骨を丈夫に）と骨盤底筋トレ（尿もれ予防）を入れています。';ex.appendChild(n)}
     exOf(p.tier,b,p.sex).forEach(e=>{
       const d=document.createElement('div');d.className='ex';
       const t=document.createElement('b');t.textContent=`${e.name}　${e.count(p.level)}`;
@@ -1589,7 +1617,7 @@ const W={'10':8,'20':10,'30':8,'40':6,'50':4,'60':2,'70':1};
 const fullDurCache={};
 function ptsOf(tier,menu,level,mins){
   /* 時間指定と「立ったまま」は、①＋②両方をやった時間に対する割合でポイントを出す */
-  if((mins&&mins!=='full')||menu==='stand'||menu==='chair'||menu==='rknee'||menu==='safe'||menu==='cool'||menu==='joint'||menu==='step'){const k=tier;if(fullDurCache[k]==null)fullDurCache[k]=steps({tier,menu:'both',level:'normal'}).reduce((a,x)=>a+x.dur,0);
+  if((mins&&mins!=='full')||menu==='stand'||menu==='chair'||menu==='rknee'||menu==='safe'||menu==='kneefit'||menu==='cool'||menu==='joint'||menu==='step'){const k=tier;if(fullDurCache[k]==null)fullDurCache[k]=steps({tier,menu:'both',level:'normal'}).reduce((a,x)=>a+x.dur,0);
     const sec=mins&&mins!=='full'?+mins*60:steps({tier,menu,level:'normal'}).reduce((a,x)=>a+x.dur,0);
     return Math.round(W[tier]*LV[level]*Math.min(1,sec/fullDurCache[k])*(menu==='cool'||menu==='joint'?.5:1)*10)/10}
   return Math.round(W[tier]*(menu==='both'||menu==='nojump'?1:.5)*LV[level]*10)/10}
@@ -1756,7 +1784,7 @@ $('calNext').onclick=()=>{if(calOff<0){calOff++;calSel=null;calendar()}};
 const WKP={'2':'SLRSLWR','3':'SLSLSWR','O':'SLSLSLR'};
 const moveMin=(pid,d)=>Math.round(dayLogs(pid,d).filter(l=>['step','walk','bike'].includes(l.menu)).reduce((a,l)=>a+(l.sec||0),0)/60);
 const WKT={S:'筋トレ',L:'かるい',W:'歩く',R:'休み'};
-const STRM=['both','base','chair','nojump','nbase','camera','rknee','safe'];
+const STRM=['both','base','chair','nojump','nbase','camera','rknee','safe','kneefit'];
 const wkOf=p=>(p.wk&&/^[SLWR]{7}$/.test(p.wk))?p.wk:WKP['3'];
 const LO=x=>{if(x&&typeof x==='object')return x;const a=String(x).split('|');return {d:a[0],tier:a[1],menu:a[2],level:a[3],pts:+a[4],t:+a[5]||0}};
 const dayLogs=(pid,d)=>(logs[pid]||[]).map(LO).filter(l=>l.d===d);
@@ -2200,7 +2228,7 @@ $('guideBox').addEventListener('toggle',()=>{try{localStorage.setItem('kt-guide-
 const METS=[['スクワット（うしろに椅子）',3.5],['ジャンプスクワット',8],['椅子スクワット',3.5],['スクワット',5],['ランジ',5],
   ['バーピー（ジャンプなし）',5],['ステップジャック',4.5],['座って足伸ばし',2.8],['椅子腕立て',3.8],['バーピー',8],['マウンテンクライマー',8],['ジャンピングジャック',8],['その場もも上げ',4],['立ってもも上げ',3.5],
   ['腕立て伏せ',3.8],['ひざつき腕立て',3.8],['サイドプランク',3.8],['プランク',3.8],['壁腕立て',3.5],['かかと上げ',3.5],
-  ['ヒップリフト',3.5],['立って上半身ひねり',3.5],['座って上半身ひねり',2.8],['座って膝上げ',2.8],['ドローイン',2.3],['片脚立ち',2.3],['内もものストレッチ',2.3],['太もも前のストレッチ',2.3],['太もも裏のストレッチ',2.3],['ふくらはぎのストレッチ',2.3],['かかと落とし',3.5],['その場足踏み',3.5],['腕を振って足踏み',3.8],['左右ステップ',3.8],['ゆっくり足踏み',2.5],['腰割り',3.0],['首の横たおし',2],['肩回し',2.5],['胸ひらき',2.5],['股関節回し',2.8],['ひざの曲げ伸ばし',2.5],['足首回し',2],['骨盤底筋トレ',1.8],['座ってバンザイ',2.5],['座ってパンチ',3.0],['足首の曲げ伸ばし',1.8]];
+  ['ヒップリフト',3.5],['立って上半身ひねり',3.5],['座って上半身ひねり',2.8],['座って膝上げ',2.8],['ドローイン',2.3],['片脚立ち',2.3],['内もものストレッチ',2.3],['太もも前のストレッチ',2.3],['太もも裏のストレッチ',2.3],['ふくらはぎのストレッチ',2.3],['かかと落とし',3.5],['その場足踏み',3.5],['腕を振って足踏み',3.8],['左右ステップ',3.8],['ゆっくり足踏み',2.5],['腰割り',3.0],['首の横たおし',2],['肩回し',2.5],['胸ひらき',2.5],['股関節回し',2.8],['ひざの曲げ伸ばし',2.5],['足首回し',2],['骨盤底筋トレ',1.8],['座ってバンザイ',2.5],['座って足伸ばし（5秒キープ）',2.8],['ブリッジ',3.5],['脚の横上げ',3.0],['脚のうしろ上げ',3.0],['浅い椅子スクワット',3.5],['座ってパンチ',3.0],['足首の曲げ伸ばし',1.8]];
 const metOf=st=>{if(st.k==='prep'||st.k==='rest')return 1.3;const m=METS.find(([n])=>st.title.startsWith(n));return m?m[1]:3.5};
 const netCache={};
 function netMetH(tier,menu,level,mins,sex){const k=tier+menu+level+(mins||'')+(sex||'');if(netCache[k]==null||menu==='safe')netCache[k]=steps({tier,menu,level,mins,sex}).reduce((a,st)=>a+(metOf(st)-1)*st.dur/3600,0);return netCache[k]}
