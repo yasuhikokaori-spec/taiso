@@ -533,11 +533,12 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 
   <section class="panel" aria-label="バージョン情報">
     <details class="guide-d">
-      <summary><h2>バージョン 5.7<small class="vdate">（2026年12月9日）</small></h2></summary>
+      <summary><h2>バージョン 5.8<small class="vdate">（2026年12月10日）</small></h2></summary>
       <div class="gd">
         <div class="tbl"><table>
           <thead><tr><th>版</th><th>日付</th><th>おもな変更</th></tr></thead>
           <tbody>
+            <tr><th>5.8</th><td>12/10</td><td>「痛いところを休めるメニュー」で、関節をほぐす種目（首・肩・胸）が後ろになっていたのを直し、最初に行うようにした</td></tr>
             <tr><th>5.7</th><td>12/9</td><td>痛めたところの「右ひざ・左ひざ」を「右足・左足」に。足を痛めた日、疲れ・寝不足の日、熱などの日は「外を歩く・自転車」を出さない。「動画を見ながら体操」を題名と長さの一覧にし、押すとその下で開いて再生する</td></tr>
             <tr><th>5.6</th><td>12/9</td><td>「きょう」に「健康に問題はありませんか？」を追加。痛めた所（右ひざ・左ひざ・腰・肩・首）を選ぶと、その所を使う種目を除いたメニューを今日の予定にする。疲れている日はかるめ、熱・めまいなどの日は休み。予定が終わっても「もう一度はじめる」で始められる</td></tr>
             <tr><th>5.5</th><td>12/9</td><td>「メニュー」に「動画を見ながら体操」を追加。YouTube の動画をアプリの中で再生し、見ながら動いた時間を記録できる。動画は追加・削除できる</td></tr>
@@ -1040,7 +1041,9 @@ function safeList(tier){
     [JT.neck(4),JT.shoulder(n(5)),JT.chest(n(5)),sfArms(n(8)),sfPunch(old?30:45),
      ...(kn?[oneLeg('左','ext',n(8)),oneLeg('右','ext',n(8)),oneLeg('左','knee',n(8)),oneLeg('右','knee',n(8))]:[R({...MENUS['70'].belly[1].src,reps:n(10)}),legExt(n(8))]),
      altTwist(false),seatDraw(old?10:15),R({...rkAnkle(n(15)).src,guide:'ひざは動かさず、足首だけをゆっくり。'})].forEach(e=>{if(out.length<10)add(e)})}
-  return out;
+  /* 関節をほぐす種目（ウォームアップ）を先頭に、残りはそのままの順 */
+  const WU=['首の横たおし','肩回し','胸ひらき','股関節回し','ひざの曲げ伸ばし','足首回し'];
+  return [...out.filter(e=>WU.includes(e.name)).sort((a,b)=>WU.indexOf(a.name)-WU.indexOf(b.name)),...out.filter(e=>!WU.includes(e.name))];
 }
 function rawList(tier,b){
   if(b==='safe')return safeList(tier);
