@@ -534,11 +534,12 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 
   <section class="panel" aria-label="バージョン情報">
     <details class="guide-d">
-      <summary><h2>バージョン 5.9<small class="vdate">（2026年12月10日）</small></h2></summary>
+      <summary><h2>バージョン 6.0<small class="vdate">（2026年12月10日）</small></h2></summary>
       <div class="gd">
         <div class="tbl"><table>
           <thead><tr><th>版</th><th>日付</th><th>おもな変更</th></tr></thead>
           <tbody>
+            <tr><th>6.0</th><td>12/10</td><td>「脚の横上げ」「脚のうしろ上げ」にイラストを追加</td></tr>
             <tr><th>5.9</th><td>12/10</td><td>⑩ ひざを強くする を追加（座って足伸ばし5秒キープ、ブリッジ、脚の横上げ・うしろ上げ、浅い椅子スクワット、いすにつかまって片足立ち30秒）</td></tr>
             <tr><th>5.8</th><td>12/10</td><td>「痛いところを休めるメニュー」で、関節をほぐす種目（首・肩・胸）が後ろになっていたのを直し、最初に行うようにした</td></tr>
             <tr><th>5.7</th><td>12/9</td><td>痛めたところの「右ひざ・左ひざ」を「右足・左足」に。足を痛めた日、疲れ・寝不足の日、熱などの日は「外を歩く・自転車」を出さない。「動画を見ながら体操」を題名と長さの一覧にし、押すとその下で開いて再生する</td></tr>
@@ -1057,12 +1058,12 @@ const kfBridge=n=>R({name:'ブリッジ',pic:'hiplift',reps:n,desc:'あおむけ
   prepGuide:'あおむけに寝て、ひざを立てます。足は腰幅、両手は体の横に。',prepSay:'ブリッジです。あおむけに寝て、ひざを立てましょう。',
   ph:[{d:2,label:'お尻を締めながら持ち上げる',g:'up'},{d:2,label:'キープ',g:'hold'},{d:3,label:'ゆっくり下ろす',g:'down'}],
   guide:'肩からひざまで一直線になるまで。腰を反らせすぎないように。ひざが内側に入らないように。'});
-const kfSide=n=>R({name:'脚の横上げ',reps:n,alt:true,desc:'いすの背につかまって立ち、脚を横にゆっくり上げて下ろす。お尻の横を鍛え、ひざがぐらつくのを防ぎます。',
+const kfSide=n=>R({name:'脚の横上げ',pic:'legside',reps:n,alt:true,desc:'いすの背につかまって立ち、脚を横にゆっくり上げて下ろす。お尻の横（中殿筋）を鍛え、ひざがぐらつくのを防ぎます。イラストの左側（立ったまま）で行います。',
   prepGuide:'いすの背に両手でつかまって、まっすぐ立ちます。',prepSay:'脚の横上げです。いすの背につかまって、まっすぐ立ちましょう。',
   ph:[{d:2,label:'右脚を横にゆっくり上げる',g:'up'},{d:1,label:'キープ',g:'hold'},{d:2,label:'ゆっくり下ろす',g:'down'},
       {d:2,label:'左脚を横にゆっくり上げる',g:'up',say:'左'},{d:1,label:'キープ',g:'hold'},{d:2,label:'ゆっくり下ろす',g:'down'}],
   guide:'つま先は正面のまま。上体を横に倒さず、少しだけ上げれば十分です。',sayRep:r=>`${r}、右`});
-const kfBack=n=>R({name:'脚のうしろ上げ',reps:n,alt:true,desc:'いすの背につかまって立ち、ひざを伸ばしたまま脚をうしろへ上げる。お尻と太ももの後ろを鍛えます。',
+const kfBack=n=>R({name:'脚のうしろ上げ',pic:'legback',reps:n,alt:true,desc:'いすの背につかまって立ち、ひざを伸ばしたまま脚をうしろへ上げる。お尻と太ももの後ろ（大殿筋・ハムストリングス）を鍛えます。イラストの左側（立ったまま）で行います。',
   prepGuide:'いすの背に両手でつかまって、まっすぐ立ちます。',prepSay:'脚のうしろ上げです。いすの背につかまって、まっすぐ立ちましょう。',
   ph:[{d:2,label:'右脚をうしろへ上げる',g:'up'},{d:1,label:'キープ',g:'hold'},{d:2,label:'ゆっくり下ろす',g:'down'},
       {d:2,label:'左脚をうしろへ上げる',g:'up',say:'左'},{d:1,label:'キープ',g:'hold'},{d:2,label:'ゆっくり下ろす',g:'down'}],
