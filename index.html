@@ -545,11 +545,12 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 
   <section class="panel" aria-label="バージョン情報">
     <details class="guide-d">
-      <summary><h2>バージョン 6.1<small class="vdate">（2026年12月12日）</small></h2></summary>
+      <summary><h2>バージョン 6.2<small class="vdate">（2026年12月15日）</small></h2></summary>
       <div class="gd">
         <div class="tbl"><table>
           <thead><tr><th>版</th><th>日付</th><th>おもな変更</th></tr></thead>
           <tbody>
+            <tr><th>6.2</th><td>12/15</td><td>カメラで数えるとき、目標の回数に届いたらカウントをお休みし、「続けて数える」を押すまで数えないようにした</td></tr>
             <tr><th>6.1</th><td>12/12</td><td>「ひざの回復モード」を追加。オンにすると、ひざを使う脚の種目を外し、上半身の体操と足首回しだけにする。毎日の回復チェック（5項目）を記録。ウォーキングを5→10→15→20→30分の順に戻す目安を表示</td></tr>
             <tr><th>6.0</th><td>12/10</td><td>「脚の横上げ」「脚のうしろ上げ」にイラストを追加</td></tr>
             <tr><th>5.9</th><td>12/10</td><td>⑩ ひざを強くする を追加（座って足伸ばし5秒キープ、ブリッジ、脚の横上げ・うしろ上げ、浅い椅子スクワット、いすにつかまって片足立ち30秒）</td></tr>
@@ -656,6 +657,7 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
     <div class="cammeter" aria-hidden="true"><i id="camBar"></i><span id="camLine"></span></div>
     <p class="phase" id="camState" aria-live="polite">準備中…</p>
     <p class="hint camdiag" id="camDiag"></p>
+    <button class="big" id="camResume" hidden>目標達成！ 続けて数える</button>
     <div class="adj"><button class="ghost" id="camMinus">－1（数えすぎを直す）</button><button class="ghost" id="camPlus">＋1</button></div>
     <p class="hint">数えすぎるときは、しゃがむ深さを1段深くしてください。</p>
     <div class="ctrl"><button class="big" id="camDone">終了して記録</button><button class="ghost" id="camFlip">カメラ切替</button><button class="ghost skipb" id="camQuit">記録しないでやめる</button></div>
@@ -2745,7 +2747,7 @@ async function camStartFn(){
     camErr(camErrText(e));return;
   }
   $('camStart').disabled=false;$('camStart').textContent='カメラを起動';
-  camSt=makeCounter();camSt.readyAt=performance.now()+10000;camSt.cd=-1;$('camSetup').hidden=true;$('camLive').hidden=false;$('camN').textContent='0';$('camOf').textContent=`/ ${camGoal}回`;
+  $('camResume').hidden=true;camSt=makeCounter();camSt.readyAt=performance.now()+10000;camSt.cd=-1;$('camSetup').hidden=true;$('camLive').hidden=false;$('camN').textContent='0';$('camOf').textContent=`/ ${camGoal}回`;
   $('camLine').style.left='100%';wake();say(`位置についてください。10秒後に数え始めます。${CAMCFG[camEx].label}、目標は${camGoal}回です。`);
   camLoop();
 }
@@ -2764,11 +2766,16 @@ function camLoop(){
     if(camSt.readyAt){const left=Math.ceil((camSt.readyAt-nowT)/1000);
       if(left>0){$('camState').textContent=`位置について、${camEx==='knee'?(camPos==='sit'?'座って':'立って'):camEx==='push'?'腕を伸ばした姿勢で':camEx==='jack'?'手を下ろして':'まっすぐ立って'}待ってください… ${left}`;if(left<=3&&left!==camSt.cd){camSt.cd=left;say(String(left))}return}
       camSt=makeCounter();say(camEx==='knee'?'スタート。左右交互に、ひざを上げてください。':camEx==='push'?'スタート。ひじを曲げて、伸ばしてください。':camEx==='jack'?'スタート。両手を上げて、下ろしてください。':'スタート。しゃがんでください。')}
+    /* 目標達成後は、ボタンを押すまで数えない（動きの追跡だけ続け、回数は増やさない） */
+    const s0=camSt.paused?{n:camSt.n,l:camSt.l,r:camSt.r,first:camSt.first,last:camSt.last}:null;
     const r=camStepFn(camSt,lms,nowT);
+    if(s0){Object.assign(camSt,s0);$('camState').textContent='目標達成！ カウントはお休み中です。続けるときは「続けて数える」、終わるときは「終了して記録」を押してください。';return}
     $('camState').textContent=r.msg;if(!r.ok)return;
     $('camBar').style.width=(r.depthNow*100)+'%';
     $('camDiag').textContent=camSt.diagText||'';
-    if(r.counted){$('camN').textContent=camSt.n;sayCount(camSt.n>=camGoal&&camSt.n===camGoal?`${camSt.n}。目標達成です！`:String(camSt.n))}
+    if(r.counted){$('camN').textContent=camSt.n;const hit=camSt.n===camGoal&&!camSt.goalDone;
+      sayCount(hit?`${camSt.n}。目標達成です！カウントをお休みします。`:String(camSt.n));
+      if(hit){camSt.goalDone=true;camSt.paused=true;$('camResume').hidden=false}}
   };
   run();
 }
@@ -2842,6 +2849,7 @@ function fitCamLoop(getDet,onCount){
   run();
 }
 $('camBtn').onclick=camSetupUI;
+$('camResume').onclick=()=>{if(camSt){camSt.paused=false;$('camResume').hidden=true;say('続けて数えます。')}};
 $('camMinus').onclick=()=>{if(camSt&&camSt.n>0){camSt.n--;$('camN').textContent=camSt.n}};
 $('camPlus').onclick=()=>{if(camSt){camSt.n++;if(!camSt.first)camSt.first=performance.now();camSt.last=performance.now();$('camN').textContent=camSt.n}};
 $('camBack').onclick=()=>{camStop();show('home')};
